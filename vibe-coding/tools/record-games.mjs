@@ -229,22 +229,28 @@ const SCENES = {
   },
 
   /**
-   * Prompt Machina: de stad van bovenaf, een stukje lopen, een gevecht en een
-   * echt gesprek met Del (Gemini via de lokale Worker). Verwacht `pnpm dev` in
+   * Prompt Machina: het titelscherm, een stukje lopen, een eindbaas en een echt
+   * gesprek met Del (Gemini via de lokale Worker). Verwacht `pnpm dev` in
    * ~/Development/PHK-RPG (Vite op PHK_URL, standaard http://localhost:5174).
    */
   async phk() {
     const BASE = process.env.PHK_URL || 'http://localhost:5174/';
-    // Alleen een deel opnemen, bijvoorbeeld PHK_DELEN=gevecht (om te testen)
-    const DELEN = (process.env.PHK_DELEN || 'stad,lopen,gevecht,gesprek').split(',');
+    // Alleen een deel opnemen, bijvoorbeeld PHK_DELEN=eindbaas (om te testen)
+    const DELEN = (process.env.PHK_DELEN || 'titel,lopen,eindbaas,gesprek').split(',');
     const rec = await open({ port: 9456, gpu: true });
+    const knop = (re) => rec.run(`(() => { const b = [...document.querySelectorAll('button')].find(b => b.offsetParent && ${re}.test(b.textContent));
+      b?.click(); return !!b; })()`);
     const enter = async (query) => {
       await rec.go(BASE + query, 800);
       await rec.wait("(document.querySelector('.start-knop')?.click(), !document.querySelector('.laadscherm'))");
-      await rec.forward(20);
-      // Intro-uitleg wegklikken en meldingen ('Ontdekt: ...') uit beeld houden
-      await rec.run(`[...document.querySelectorAll('button')].find(b => b.textContent.includes('Overslaan'))?.click();
-        new MutationObserver(() => document.querySelectorAll('body *').forEach(e => {
+      // Een nieuw spel vraagt eerst met wie je op pad gaat en vertelt dan het begin: allebei wegklikken
+      for (let i = 0; i < 4; i++) {
+        await knop('/Op pad met deze groep/');
+        await knop('/^Overslaan$/');
+        await rec.forward(5);
+      }
+      // Meldingen ('Ontdekt: ...') uit beeld houden
+      await rec.run(`new MutationObserver(() => document.querySelectorAll('body *').forEach(e => {
           if (e.children.length < 4 && /^📍\\s*Ontdekt/.test(e.textContent.trim())) e.style.display = 'none';
         })).observe(document.body, { childList: true, subtree: true }); 1`);
       await rec.forward(10);
@@ -255,20 +261,13 @@ const SCENES = {
       await rec.go(BASE);
       await rec.run("localStorage.setItem('instellingen', JSON.stringify({ taal: 'nl', geluidAan: false, kwaliteit: 'hoog' })); localStorage.setItem('gevecht-tempo', '1'); 1");
 
-      if (DELEN.includes('stad')) {
-        // 1 — Whitestone van bovenaf: één rustige, gelijkmatige draai (geen zoomstappen).
-        console.log('  stad');
-        await enter('?plek=whitestone&nep-timers');
-        await middag(14);
-        await rec.forward(30);
-        await rec.mouse('mouseMoved', 900, 520);
-        await rec.mouse('mousePressed', 900, 520);
-        for (let i = 0; i < 8; i++) { await rec.mouse('mouseMoved', 900 - i * 2, 520, { buttons: 1 }); await rec.forward(1); }
-        await rec.record(sec(5), '', {
-          between: async (i) => rec.mouse('mouseMoved', 884 - i * 2, 520, { buttons: 1 }),
-        });
-        await rec.mouse('mouseReleased', 884 - sec(5) * 2, 520);
-
+      if (DELEN.includes('titel')) {
+        // 1 — Het titelscherm: de helden boven Whitestone. Eerst laden in echte tijd
+        // (het begint als plaat en wordt dan 3D), dan opnemen op de nepklok.
+        console.log('  titel');
+        await rec.go(BASE, 800);
+        await rec.wait('false', 9000);
+        await rec.record(sec(3));
       }
 
       if (DELEN.includes('lopen')) {
@@ -298,19 +297,20 @@ const SCENES = {
 
       }
 
-      if (DELEN.includes('gevecht')) {
-        // 3 — Een gevecht: drie spreuken van dichtbij. Ook de timers van het spel lopen
-        // op de nepklok (?nep-timers), dus elke beurt loopt vloeiend en voorspelbaar.
-        console.log('  gevecht');
-        await enter('?plek=gevecht&nep-timers');
-        await rec.forward(20);
+      if (DELEN.includes('eindbaas')) {
+        // 3 — Een eindbaas: de Cinder King rijst op uit de krater, brult, en de camera
+        // trekt terug naar het slagveld. Daarna één spreuk. Ook de timers van het spel
+        // lopen op de nepklok (?nep-timers), dus elke beurt loopt vloeiend en voorspelbaar.
+        console.log('  eindbaas');
+        await enter('?plek=gevecht&gevecht=34&bij=cloudtop-in-brand&held=thoren&nep-timers');
+        await rec.record(sec(9.5));
         const kies = () => rec.run(`(() => {
           if (!/is aan de beurt/.test(document.body.innerText)) return null;
           const btns = [...document.querySelectorAll('button')].filter(b => b.offsetParent);
           const spell = btns.find(b => /Fire Bolt|Magic Missile|Sacred Flame|Eldritch|Ray of/i.test(b.textContent));
           const atk = spell || btns.find(b => /bow|Javelin|Handaxe/i.test(b.textContent));
           const foes = [...document.querySelectorAll('body *')].filter(e => e.children.length === 0 && !e.className
-            && /^(Skelet|Zombie)( \\d)?\\b/.test(e.textContent.trim()) && e.textContent.trim().length < 14)
+            && /^(Cinder King|Brandend skelet|Volgeling)( \\d)?\\b/.test(e.textContent.trim()) && e.textContent.trim().length < 24)
             .map(e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height + 50]; })
             .sort((a, b) => b[1] - a[1]);
           // Sinds de update zitten aanvallen en spreuken in uitklapmenu's: klap ze een voor
@@ -325,7 +325,7 @@ const SCENES = {
         })()`);
         const klaar = () => rec.run("[...document.querySelectorAll('button')].find(b => b.textContent.includes('Beurt klaar'))?.click(); 1");
         let spreuken = 0;
-        for (let stap = 0; stap < 90 && spreuken < 3; stap++) {
+        for (let stap = 0; stap < 90 && spreuken < 1; stap++) {
           const k = await kies();
           if (process.env.DEBUG) console.error('   kies', JSON.stringify(k));
           if (k === 'menu') { await rec.forward(4); continue; }
@@ -353,9 +353,13 @@ const SCENES = {
         await enter('?plek=herberg');
         await rec.run("document.querySelector('.npc-label').click(); 1");
         await rec.wait("/Del/.test(document.querySelector('[class*=gesprek]')?.innerText ?? '') && !!document.querySelector('[class*=gesprek] *')", 20000);
-        await rec.wait("(document.querySelector('[class*=gesprek]')?.innerText.length ?? 0) > 160", 30000);
+        // Del is uitgesproken als 'Zeg' weer kan
+        await rec.wait("!![...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Zeg' && !b.disabled)", 30000);
+        // Het spel scrolt alleen bij een nieuwe regel; het antwoord groeit daarna nog. Zacht meescrollen,
+        // anders zakken vraag en antwoord onder de rand van het paneel zodra de suggesties verschijnen.
+        const volg = "(() => { const g = document.getElementById('gesprek'); g.scrollTop += (g.scrollHeight - g.clientHeight - g.scrollTop) * 0.15; })()";
         const vraag = 'Goedenavond Del! Wat is het laatste nieuws in Whitestone?';
-        await rec.record(vraag.length + sec(0.6), '', {
+        await rec.record(vraag.length + sec(0.6), volg, {
           realtime: true,
           between: async (i) => {
             if (i < vraag.length) {
@@ -365,7 +369,7 @@ const SCENES = {
           },
         });
         await rec.run("[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Zeg').click(); 1");
-        await rec.record(sec(5.5), '', { realtime: true });
+        await rec.record(sec(6.5), volg, { realtime: true });
       }
 
       rec.encode(path.join(VIDEO, 'prompt-machina.mp4'));

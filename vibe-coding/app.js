@@ -249,6 +249,9 @@
       lastSec = sec;
       const note = $('.notes', sec);
       notesPanel.innerHTML = note ? note.innerHTML : '<span class="t">Geen notities</span>';
+      // Het omgevingslicht neemt het accent van deze slide over (de overgang zit in de CSS)
+      const accent = getComputedStyle(sec).getPropertyValue('--accent').trim();
+      if (accent) document.documentElement.style.setProperty('--amb', accent);
     }
   }
 

@@ -76,3 +76,9 @@
   .evidence, .safe, .asks { grid-template-columns: 1fr; }
   .loops { max-width: 100%; }
 }
+
+/* Diepte, zoals de panelen in styles.css */
+.chain .link, .ev, .ask, .formula {
+  background-image: linear-gradient(180deg, var(--panel-hi), transparent 60%);
+  box-shadow: var(--edge), var(--lift);
+}

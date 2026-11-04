@@ -11,7 +11,7 @@ Een scroll-presentatie in HTML voor collega's bij Digital Delivery (Alliander), 
 | 01 · Wat is vibe coding | Waar de term vandaan komt (Karpathy, februari 2025) en hoe het zich verhoudt tot AI-assistenten en agents |
 | 02 · Hoe ik begon | Van een Gemini-abonnement voor een spreekbeurt naar een iOS-app met 756 commits, en hoe security en kwaliteit worden afgedwongen |
 | 03 · De games | WebSoccer, WebRacing, WebType, WebTrack, Article 5 en Prompt Machina, met video's |
-| 04 · Learnings | Snel bouwen, steeds betere modellen, samenwerken, en waar de bottleneck nu zit |
+| 04 · Learnings | De bottleneck in development: de code is het makkelijke deel geworden, reviewen, testen en beslissen niet |
 | 05 · Output ≠ outcome | Output is bijna gratis geworden, outcome valideren niet. Wat dat betekent voor een werkwijze als SAFe, met de nadruk op voorspelbaarheid en delivery (met DORA 2024, METR 2025 en de ART Predictability Measure) |
 | 06 · De toekomst | Wat dit betekent voor developers, scrum-teams en Change Delivery |
 
