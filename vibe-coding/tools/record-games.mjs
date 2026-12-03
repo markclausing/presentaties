@@ -229,6 +229,178 @@ const SCENES = {
   },
 
   /**
+   * WebWar: een speler aan het werk, met de muis in beeld. Boeren delven goud en hakken hout,
+   * de speler zet een boerderij neer, en dan valt een groepje van het Maanhof de houthakkers
+   * aan. De speler zoomt uit, schuift de camera naar de aanval (de muis in de hoek van het
+   * scherm), zoomt in en stuurt daar een paar soldaten op af.
+   */
+  async webwar() {
+    const srv = await serve(path.join(DEV, 'webwar'), 'python3', ['-m', 'http.server', '5196'], 5196);
+    const rec = await open({ port: 9458, gpu: !!process.env.GPU });
+    try {
+      await rec.go('http://localhost:5196/', 2500);
+      await rec.run("localStorage.setItem('ww_quality', 'high'); localStorage.setItem('ww_weather', '0'); 1");
+      await rec.go('http://localhost:5196/', 2500);
+      await rec.run(`(async () => {
+        const { Game } = await import('/js/game.js');
+        const { placementCheck, snapBuilding } = await import('/js/rules.js');
+        const app = window.__ww;
+        app.renderer.setPixelRatio = () => {};   // de nepklok lijkt traag; niet de resolutie laten zakken
+        document.getElementById('menu').classList.add('hidden');
+        app.setGame(new Game(app, { mode: 'single', map: 'kroonvallei', seed: 7, quality: 'high', shadows: true, weather: false,
+          seats: 2, difficulty: 'normal', names: ['Mark', 'Computer'], factions: ['koninkrijk', 'maanhof'] }));
+        const g = app.game, W = g.world, S = W.map.starts[0], V = g.view;
+        g.ais = [];        // de vijand doet wat wij zeggen
+        W.time = 720;      // twaalf minuten in de partij, en nog ochtend
+        // Een dorp: kasteel, kazerne, smidse, altaar, boerderijen en een leytoren
+        W.morph(W.list.find((e) => e.owner === 0 && e.type === 'keep'), 'castle');
+        const build = (type, x, z) => {
+          for (let r = 0; r < 14; r++) for (let a = 0; a < 16; a++) {
+            const px = Math.round(x + Math.cos(a / 16 * Math.PI * 2) * r), pz = Math.round(z + Math.sin(a / 16 * Math.PI * 2) * r);
+            if (placementCheck(W.grid, type, px, pz, W.list, 0, W.map).ok && placementCheck(W.grid, 'castle', px, pz).ok) return W.spawnBuilding(type, 0, px, pz, true);
+          }
+        };
+        for (const [t, x, z] of [['barracks', 5, -8], ['blacksmith', -2, -10], ['altar', -6, -12], ['belltower', 1, -13],
+          ['farm', -6, 5], ['farm', -6, 8], ['farm', -3, 9], ['farm', 0, 9], ['farm', 3, 9], ['farm', -9, 1], ['farm', -9, 4]]) build(t, S.x + x, S.z + z);
+        const node = W.map.ley.nodes.reduce((a, n) => (Math.hypot(n.x - S.x, n.z - S.z) < Math.hypot(a.x - S.x, a.z - S.z) ? n : a));
+        W.spawnBuilding('leytower', 0, node.x, node.z, true);
+        const spawn = (t, pid, x, z, face) => { const u = W.spawnUnit(t, pid, x, z); u.rot = face; return u; };
+        // Twee extra boeren op de goudmijn, vier aan het hout aan de rand van het bos
+        const mine = W.nearestMine(S.x, S.z, 30);
+        for (let i = 0; i < 2; i++) W.orderGather(spawn('peasant', 0, S.x - 2 - i, S.z - 3, 0), 'gold', mine.id);
+        // (niet tegelijk begonnen, anders hakken ze in de pas; en ze hakken door tot de aanval voorbij is,
+        // zodat het Maanhof ze bij het bos aanvalt en niet achter een boer met hout aan naar het kasteel rent)
+        const hakkers = new Set();
+        [[31.4, 78.8], [31.6, 80.4], [29, 79.4], [27, 80.4]].forEach(([x, z], i) => {
+          const u = spawn('peasant', 0, x, z, Math.PI / 2);
+          hakkers.add(u.id);
+          W.issue(0, { c: 'gather', ids: [u.id], tree: W.findTreeNear(32, 78.6 + i * 0.9, u.x, u.z) });
+        });
+        const doGather = W.doGather.bind(W);
+        W.doGather = (u, o, dt) => { if (hakkers.has(u.id) && o.phase === 'chop') o.t = Math.max(o.t, 1); return doGather(u, o, dt); };
+        // De boer die zo gaat bouwen
+        window.__boer = spawn('peasant', 0, 20.5, 84.5, 0.4).id;
+        // De Kampioen en een paar soldaten bij de kazerne, ver genoeg van de houthakkers om niet uit
+        // zichzelf te hulp te schieten (dat doen ze binnen zes stappen); ze wachten op een bevel
+        const face = Math.atan2(6, 8);
+        const hero = W.list.find((e) => e.owner === 0 && e.type === 'champion');
+        window.__mine = ['knight', 'knight', 'swordsman', 'swordsman', 'hero', 'swordsman', 'bowman', 'bowman'].map((t, i) => {
+          const x = 21.6 + (i % 4) * 1.15, z = 74.4 + Math.floor(i / 4) * 1.2;
+          if (t !== 'hero') return spawn(t, 0, x, z, face).id;
+          Object.assign(hero, { x, px: x, z, pz: z, rot: face });
+          W.resetNav(hero);
+          return hero.id;
+        });
+        for (const id of __mine) W.entities.get(id).acqT = 600;
+        // De aanvallers wachten buiten beeld, achter het bos, en vallen pas aan als wij dat zeggen
+        window.__foe = ['thornknight', 'thornknight', 'thornknight', 'wisp', 'wisp'].map((t, i) => {
+          const u = spawn(t, 1, 40.5 + (i % 2), 82.5 + i * 0.9, -Math.PI / 2);
+          u.acqT = 600;
+          return u.id;
+        });
+        // Waar de boerderij komt
+        const spot = snapBuilding('farm', S.x + 8, S.z + 4.5, W.map);
+        window.__spot = placementCheck(W.grid, 'farm', spot.x, spot.z, W.list, 0, W.map).ok ? spot : null;
+        const P = W.players[0];
+        Object.assign(P, { gold: 1840, lumber: 960, stardust: 85, revealT: 1e9 });   // geen fog of war: we willen de aanval zien
+        Object.assign(P.stats, { trained: 24, built: 14, gold: 5120, lumber: 1940 });
+        W.updFood();
+        g.rig.dist = 23;
+        g.rig.jump(S.x + 4.5, S.z + 2.5);
+        // Waar de dingen op het scherm staan
+        const scr = (e, h = 0.8) => { const p = V.toScreen(e.x, W.map.heightAt(e.x, e.z) + h, e.z); return [p.x, p.y]; };
+        const ent = (id) => W.entities.get(id);
+        const alive = (ids) => ids.map(ent).filter((e) => e && !e.dead && !e.removed);
+        window.__where = {
+          boer: () => scr(ent(__boer), 0.7),
+          spot: () => scr({ x: __spot.x, z: __spot.z }, 0),
+          box: () => {
+            const ps = alive(__mine).map((e) => scr(e));
+            const c = (v, max) => Math.max(20, Math.min(max - 20, v));   // niet tegen de rand: daar schuift het spel de camera mee
+            return [c(Math.min(...ps.map((p) => p[0])) - 30, innerWidth), c(Math.min(...ps.map((p) => p[1])) - 40, innerHeight),
+              c(Math.max(...ps.map((p) => p[0])) + 30, innerWidth), c(Math.max(...ps.map((p) => p[1])) + 26, innerHeight)];
+          },
+          // de aanvaller het dichtst bij onze soldaten, en het midden van het gevecht
+          foe: () => { const m = alive(__mine)[0]; const f = alive(__foe).sort((a, b) => Math.hypot(a.x - m.x, a.z - m.z) - Math.hypot(b.x - m.x, b.z - m.z))[0]; return scr(f, 0.6); },
+          fight: () => { const a = alive(__foe); return scr({ x: a.reduce((s, e) => s + e.x, 0) / a.length, z: a.reduce((s, e) => s + e.z, 0) / a.length }, 0); },
+        };
+        window.__attack = () => { alive(__foe).forEach((u) => { u.acqT = 0; }); W.issue(1, { c: 'amove', ids: __foe, x: 31, z: 79.5 }); };
+        // Het alarm ('Je wordt aangevallen!') als gebeurtenis, niet als tekst die weer verdwijnt
+        const emit = W.emit.bind(W);
+        W.emit = (ev) => { if (ev.type === 'alarm' && ev.p === 0) window.__alarmed = true; return emit(ev); };
+        window.__alarm = () => !!window.__alarmed;
+        // Na het bevel: de soldaten kiezen weer zelf doelen, en de camera volgt zacht het gevecht
+        window.__go = () => { alive(__mine).forEach((u) => { u.acqT = 0; }); window.__cam = true; };
+        window.__follow = () => {
+          if (!window.__cam) return;
+          const all = alive([...__mine, ...__foe]);
+          const cx = all.reduce((a, e) => a + e.x, 0) / all.length, cz = all.reduce((a, e) => a + e.z, 0) / all.length;
+          g.rig.tx += (cx - g.rig.tx) * 0.02; g.rig.tz += (cz + 1.5 - g.rig.tz) * 0.02;
+        };
+        return { spot: __spot };
+      })()`).then((r) => console.log('  ', JSON.stringify(r)));
+      await rec.forward(sec(1.5));
+      await rec.cursor();
+      const at = (what) => rec.run(`__where.${what}()`);
+      const btn = (sel) => rec.run(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+      const follow = '__follow()';
+
+      // 1 — Het dorp aan het werk; de speler klikt op een boer
+      rec.pos = { x: 700, y: 790 };
+      await rec.record(sec(0.7));
+      const boer = await at('boer');
+      await rec.glide(boer[0], boer[1], sec(0.9));
+      await rec.press(); await rec.release();
+      await rec.record(sec(0.35));
+      // 2 — Bouwen, een boerderij, en een plek kiezen
+      const bouwen = await btn('.cb[data-slot="8"]');
+      await rec.glide(bouwen[0], bouwen[1], sec(0.75));
+      await rec.press(); await rec.release();
+      await rec.record(sec(0.25));
+      const boerderij = await btn('.cb[data-slot="0"]');
+      await rec.glide(boerderij[0], boerderij[1], sec(0.45));
+      await rec.press(); await rec.release();
+      const spot = await at('spot');
+      await rec.glide(spot[0], spot[1], sec(0.85));
+      await rec.record(sec(0.2));
+      await rec.press(); await rec.release();
+      await rec.run('__attack(); 1');
+      await rec.glide(spot[0] + 90, spot[1] + 40, sec(0.6));
+      // 3 — Het Maanhof komt uit het bos: tot het alarm, als de houthakkers worden aangevallen
+      for (let i = 0; i < sec(6) && !(await rec.run('__alarm()')); i++) await rec.record(1);
+      await rec.record(sec(0.5));
+      // 4 — Uitzoomen, de muis tegen de rechterrand en dan in de hoek rechtsboven (het spel schuift de
+      // camera mee zolang de muis daar is), en inzoomen op het gevecht
+      await rec.glide(1258, 160, sec(0.7), { wheel: 120 });
+      await rec.jump(1278, 160);
+      await rec.record(2);
+      await rec.jump(1278, 3);
+      await rec.record(4);
+      await rec.jump(1258, 22);
+      const fight = await at('fight');
+      await rec.glide(fight[0], fight[1], sec(0.8), { wheel: -150 });
+      await rec.record(sec(0.25));
+      // 5 — Een kader om de soldaten, en rechtsklik op een aanvaller
+      const [x0, y0, x1, y1] = await at('box');
+      await rec.glide(x0, y0, sec(0.55));
+      await rec.press();
+      await rec.glide(x1, y1, sec(0.6), { drag: 'left', arc: 0.02 });
+      await rec.release();
+      await rec.record(sec(0.2));
+      const foe = await at('foe');
+      await rec.glide(foe[0], foe[1], sec(0.55));
+      await rec.record(sec(0.12));
+      await rec.press('right'); await rec.release('right');
+      await rec.run('__go(); 1');
+      await rec.record(sec(0.3), follow);
+      await rec.glide(foe[0] + 170, foe[1] + 110, sec(0.9), { each: follow });
+      await rec.record(sec(2.6), follow);
+      console.log('  log', rec.dev.logs.slice(0, 3));
+      rec.encode(path.join(VIDEO, 'webwar.mp4'));
+    } finally { await rec.close(); srv.kill(); }
+  },
+
+  /**
    * Prompt Machina: het titelscherm, een stukje lopen, een eindbaas en een echt
    * gesprek met Del (Gemini via de lokale Worker). Verwacht `pnpm dev` in
    * ~/Development/PHK-RPG (Vite op PHK_URL, standaard http://localhost:5174).

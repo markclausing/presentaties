@@ -72,6 +72,51 @@ const FAKE_CLOCK = `(() => {
   };
 })();`;
 
+/**
+ * Een zichtbare muiscursor. Een screenshot laat de echte cursor niet zien, dus tekenen
+ * we er zelf een die de muisevents volgt. De vorm volgt de CSS-cursor onder de muis
+ * (pijl, zwaard of vizier), en een klik geeft een korte kring.
+ */
+const CURSOR = `(() => {
+  if (window.__cursor) return 1;
+  const svg = (w, h, vb, body) => '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="' + vb + '">' + body + '</svg>';
+  const SHAPES = {
+    arrow: { hx: 2, hy: 2, html: svg(24, 36, '0 0 16 24', '<path d="M1.2 1.2v17.6l4.3-4.1 2.9 6.9 3-1.3-2.9-6.8h6.1z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>') },
+    sword: { hx: 4, hy: 4, html: svg(32, 32, '0 0 24 24', '<path d="M3 3l8 2-3 3 10 10-2 2L6 10l-3 3z" fill="#ff5a46" stroke="#300" stroke-width="1.1" stroke-linejoin="round"/>') },
+    cross: { hx: 16, hy: 16, html: svg(32, 32, '0 0 32 32', '<g fill="none" stroke-linecap="round"><circle cx="16" cy="16" r="9" stroke="#111" stroke-width="4"/><circle cx="16" cy="16" r="9" stroke="#fff" stroke-width="2"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#111" stroke-width="4"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#fff" stroke-width="2"/></g>') },
+  };
+  const el = document.createElement('div');
+  el.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))';
+  const ring = document.createElement('div');
+  ring.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;border-radius:50%;border:2.5px solid #fff;opacity:0';
+  document.documentElement.append(ring, el);
+  let x = -100, y = -100, shape = '', click = null;
+  addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; }, true);
+  addEventListener('pointerdown', (e) => { x = e.clientX; y = e.clientY; click = { x, y, t: performance.now(), right: e.button === 2 }; }, true);
+  const pick = () => {
+    const t = document.elementFromPoint(x, y);
+    const c = t ? (t.style.cursor || getComputedStyle(t).cursor) : '';
+    return c.includes('url(') ? 'sword' : c === 'crosshair' ? 'cross' : 'arrow';
+  };
+  const draw = () => {
+    requestAnimationFrame(draw);
+    const s = pick();
+    if (s !== shape) { shape = s; el.innerHTML = SHAPES[s].html; }
+    el.style.transform = 'translate(' + (x - SHAPES[s].hx) + 'px,' + (y - SHAPES[s].hy) + 'px)';
+    const k = click ? (performance.now() - click.t) / 380 : 1;
+    if (k < 1) {
+      const r = 7 + 17 * Math.sin(k * Math.PI / 2);
+      Object.assign(ring.style, { width: 2 * r + 'px', height: 2 * r + 'px', opacity: 0.9 * (1 - k), borderColor: click.right ? '#ffd166' : '#fff' });
+      ring.style.transform = 'translate(' + (click.x - r) + 'px,' + (click.y - r) + 'px)';
+    } else ring.style.opacity = 0;
+  };
+  requestAnimationFrame(draw);
+  window.__cursor = el;
+  return 1;
+})()`;
+
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
 class Devtools {
   constructor(socket) {
     this.socket = socket;
@@ -194,6 +239,31 @@ export async function open({ width = 1280, height = 800, port = 9444, fakeClock 
       await dev.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1, ...extra });
     },
     async click(x, y) { for (const t of ['mouseMoved', 'mousePressed', 'mouseReleased']) await rec.mouse(t, x, y); },
+    /** Tekent een muiscursor in de pagina (zie CURSOR); daarna zie je elke muisbeweging in de video. */
+    cursor: () => dev.run(CURSOR),
+    /** Waar de muis nu is (bijgehouden door glide, press en release). */
+    pos: { x: 0, y: 0 },
+    /**
+     * Beweegt de muis in `frames` frames naar (x, y), versnellend en vertragend en met
+     * een lichte boog, zoals een hand dat doet. Met `drag` blijft die knop ingedrukt;
+     * met `wheel` draait onderweg het muiswiel (in totaal zoveel pixels, positief is uitzoomen).
+     */
+    async glide(x, y, frames, { drag = null, arc = 0.08, each = '', wheel = 0 } = {}) {
+      const x0 = rec.pos.x, y0 = rec.pos.y, dx = x - x0, dy = y - y0;
+      const buttons = drag === 'right' ? 2 : drag === 'left' ? 1 : 0;
+      await rec.record(frames, each, {
+        between: async (i) => {
+          const t = ease((i + 1) / frames), bow = Math.sin(t * Math.PI) * arc;
+          rec.pos = { x: x0 + dx * t - dy * bow, y: y0 + dy * t + dx * bow };
+          await rec.mouse('mouseMoved', rec.pos.x, rec.pos.y, { button: drag || 'none', buttons });
+          if (wheel) await rec.mouse('mouseWheel', rec.pos.x, rec.pos.y, { button: 'none', deltaX: 0, deltaY: wheel / frames });
+        },
+      });
+    },
+    /** Zet de muis meteen op (x, y), zonder op te nemen. */
+    async jump(x, y) { rec.pos = { x, y }; await rec.mouse('mouseMoved', x, y, { button: 'none' }); },
+    async press(button = 'left') { await rec.mouse('mousePressed', rec.pos.x, rec.pos.y, { button, buttons: button === 'right' ? 2 : 1 }); },
+    async release(button = 'left') { await rec.mouse('mouseReleased', rec.pos.x, rec.pos.y, { button, buttons: 0 }); },
     /** Echte tijd én klok laten lopen zonder op te nemen (laden, netwerk). */
     async wait(cond, max = 90000) {
       const t0 = Date.now();

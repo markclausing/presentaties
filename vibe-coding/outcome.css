@@ -1,19 +1,8 @@
-/* Hoofdstuk 5: output versus outcome */
+/* Hoofdstuk 4: output versus outcome */
 
+/* Accenten: oranje voor de outcome-slides, violet voor de stellingen */
 .ch-5 { --accent: #ff7a45; }
 .ch-6 { --accent: var(--violet); }
-
-/* Output → outcome → impact */
-.chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 14px; align-items: stretch; margin-top: 5vh; }
-.chain .link { border: 1px solid var(--line); border-radius: 20px; padding: 24px; background: var(--panel); position: relative; }
-.chain .link .t { font-family: var(--mono); font-size: .7em; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
-.chain .link h3 { margin: 10px 0 10px; font-size: clamp(26px, 2.6vw, 46px); }
-.chain .link p { color: var(--ink-2); font-size: .92em; }
-.chain .link.out h3 { color: var(--ink-2); }
-.chain .link.oc { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
-.chain .link.oc h3, .chain .link.im h3 { color: var(--accent); }
-.chain .arr { align-self: center; font-family: var(--mono); color: var(--ink-3); font-size: 1.6em; }
-.chain .link .ex { margin-top: 14px; font-family: var(--mono); font-size: .7em; color: var(--ink-3); line-height: 1.6; }
 
 /* De schaar: wat we kunnen bouwen vs wat we kunnen valideren */
 .scissors { width: 100%; height: auto; overflow: visible; }
@@ -29,56 +18,55 @@
 .in .scissors .gap { opacity: 1; }
 .in .scissors .lbl { opacity: 1; }
 
-/* Bewijs */
-.evidence { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 5vh; }
-.ev { border: 1px solid var(--line); border-radius: 20px; padding: 26px; background: var(--panel); }
-.ev .src { font-family: var(--mono); font-size: .7em; color: var(--accent); text-transform: uppercase; letter-spacing: .1em; }
-.ev .big { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 5vw, 90px); letter-spacing: -.04em; line-height: 1; margin: 14px 0 6px; }
-.ev .big small { font-size: .38em; letter-spacing: -.01em; color: var(--ink-2); font-weight: 600; }
-.ev p { color: var(--ink-2); font-size: .92em; }
-.ev .vs { display: flex; gap: 22px; align-items: baseline; flex-wrap: wrap; }
-
-/* SAFe */
-.safe { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; margin-top: 4vh; align-items: start; }
-.formula { border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; background: var(--panel); font-family: var(--mono); }
-.formula .row { display: flex; align-items: center; gap: 14px; font-size: clamp(14px, 1.15vw, 19px); }
-.formula .frac { display: inline-grid; text-align: center; }
-.formula .frac span:first-child { border-bottom: 1px solid var(--ink-3); padding-bottom: 4px; }
-.formula .frac span:last-child { padding-top: 4px; }
-.formula .target { margin-top: 14px; font-size: .78em; color: var(--ink-3); }
-.meter { margin-top: 18px; position: relative; height: 12px; border-radius: 12px; background: #23233a; overflow: hidden; }
-.meter i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--lime), #ff7a45); transition: width 2.6s var(--ease) .6s; }
-.in .meter i { width: 100%; }
-.meter-l { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .66em; color: var(--ink-3); margin-top: 6px; }
-.fair { margin-top: 18px; font-size: .82em; color: var(--ink-3); border-left: 2px solid var(--line); padding-left: 14px; }
-
-/* Twee lussen */
-.loops { width: 100%; max-width: 560px; height: auto; justify-self: center; overflow: visible; }
-.loops .outer { fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-dasharray: 1100 282; }
-.loops .gapmark { fill: none; stroke: #ff7a45; stroke-width: 3; stroke-dasharray: 6 8; }
-.loops .inner { fill: none; stroke: var(--accent); stroke-width: 5; stroke-dasharray: 40 12; transform-origin: 280px 280px; animation: spin 2.2s linear infinite; }
-.loops .slow { transform-origin: 280px 280px; animation: spin 40s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.loops text { font-family: var(--body); fill: var(--ink); font-size: 16px; font-weight: 600; }
-.loops .sm { font-family: var(--mono); fill: var(--ink-3); font-size: 12px; font-weight: 400; }
-.loops .warn { fill: #ff7a45; }
-
 /* Wat het van ons vraagt */
 .asks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 4.5vh; }
 .ask { border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: var(--panel); }
-.ask .from { font-family: var(--mono); font-size: .66em; color: var(--ink-3); text-decoration: line-through; text-decoration-color: #ff7a45; }
+.ask .from { position: relative; display: inline-block; font-family: var(--mono); font-size: .66em; color: var(--ink-3); }
+/* De oude werkwijze wordt doorgestreept zodra de kaart in beeld komt */
+.ask .from::after { content: ""; position: absolute; left: -3%; right: -3%; top: 52%; height: 1.5px; background: #ff7a45; box-shadow: 0 0 6px #ff7a45; transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); transition-delay: calc(var(--d, 0) * 110ms + 650ms); }
+.in .ask .from::after { transform: none; }
 .ask h3 { margin: 8px 0 10px; font-size: clamp(19px, 1.6vw, 28px); }
 .ask p { color: var(--ink-2); font-size: .88em; }
 
 @media (max-width: 700px) {
-  .chain { grid-template-columns: 1fr; }
-  .chain .arr { transform: rotate(90deg); justify-self: center; }
-  .evidence, .safe, .asks { grid-template-columns: 1fr; }
-  .loops { max-width: 100%; }
+  .asks { grid-template-columns: 1fr; }
 }
 
 /* Diepte, zoals de panelen in styles.css */
-.chain .link, .ev, .ask, .formula {
+.ask {
   background-image: linear-gradient(180deg, var(--panel-hi), transparent 60%);
   box-shadow: var(--edge), var(--lift);
+}
+
+/* Na de release: gebouwd en live gaan snel, gebruikt worden kost maanden */
+.adopt-slide .mega { font-size: clamp(48px, 7.4vw, 148px); }
+.sheen { background: linear-gradient(100deg, var(--accent) 0 42%, #fff3e8 50%, var(--accent) 58% 100%); background-size: 260% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.in .sheen { animation: sheen 4.2s ease-in-out 1.8s infinite; }
+@keyframes sheen { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0 0; } }
+
+.adopt { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: min(760px, 86vw); margin: 5vh auto 0; }
+.adopt::before, .adopt::after { content: ""; position: absolute; top: 10px; left: 16.67%; height: 2px; border-radius: 2px; }
+.adopt::before { right: 16.67%; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px); }
+.adopt::after { width: 0; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #fff)); box-shadow: 0 0 14px var(--accent); }
+.in .adopt::after { animation: adopt 4.6s var(--ease) 1s forwards; }
+/* snel naar Live (een derde van de lijn), daarna kruipt het richting Gebruikt */
+@keyframes adopt { 0% { width: 0; } 18% { width: 33.3%; } 100% { width: 45%; } }
+.adopt .st { display: grid; justify-items: center; gap: 4px; }
+.adopt .st i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); position: relative; z-index: 1; margin-bottom: 8px; }
+.in .adopt .st i { animation: lit .4s var(--ease) forwards; animation-delay: calc(1s + var(--k) * .8s); }
+@keyframes lit { to { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 16px var(--accent); } }
+.adopt .st.open i { border-style: dashed; border-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+.in .adopt .st.open i { animation: wacht-op 2.4s ease-in-out 2.4s infinite; }
+@keyframes wacht-op { 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 18%, transparent); } }
+.adopt b { font-family: var(--display); font-weight: 700; font-size: 1.15em; }
+.adopt small { font-family: var(--mono); font-size: .7em; color: var(--ink-3); text-transform: uppercase; letter-spacing: .1em; }
+.adopt .st.open small { color: var(--accent); }
+.adopt-slide .lede { margin-top: 4vh; }
+
+@media (max-width: 700px) {
+  .adopt-slide .mega { font-size: 12vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adopt::after { width: 45%; }
+  .adopt .st:not(.open) i { border-color: var(--accent); background: var(--accent); }
 }

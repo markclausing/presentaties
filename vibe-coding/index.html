@@ -16,14 +16,12 @@
 <!-- ======================= HUD ======================= -->
 <nav class="hud-top" id="chapters" aria-label="Hoofdstukken">
   <div class="chap" data-ch="1" data-min="2" style="--c:var(--cyan);--min:2"><span class="fill"></span>01 · Wat is vibe coding</div>
-  <div class="chap" data-ch="2" data-min="5" style="--c:var(--lime);--min:5"><span class="fill"></span>02 · Hoe ik begon</div>
-  <div class="chap" data-ch="3" data-min="8" style="--c:var(--pink);--min:8"><span class="fill"></span>03 · De games</div>
-  <div class="chap" data-ch="4" data-min="4" style="--c:var(--amber);--min:4"><span class="fill"></span>04 · Learnings</div>
-  <div class="chap" data-ch="5" data-min="6" style="--c:#ff7a45;--min:6"><span class="fill"></span>05 · Output ≠ outcome</div>
-  <div class="chap" data-ch="6" data-min="5" style="--c:var(--violet);--min:5"><span class="fill"></span>06 · De toekomst</div>
+  <div class="chap" data-ch="2" data-min="4" style="--c:var(--lime);--min:4"><span class="fill"></span>02 · Hoe ik begon</div>
+  <div class="chap" data-ch="3" data-min="10" style="--c:var(--pink);--min:10"><span class="fill"></span>03 · De games</div>
+  <div class="chap" data-ch="4" data-min="6" style="--c:var(--amber);--min:6"><span class="fill"></span>04 · Wat het betekent</div>
 </nav>
 <div class="hud-bottom">
-  <span class="timer" id="timer" title="T = start/pauze, R = reset">00:00 / 30:00</span>
+  <span class="timer" id="timer" title="T = start/pauze, R = reset">00:00 / 22:00</span>
   <span><kbd>?</kbd> hulp</span>
 </div>
 <div class="notes-panel" id="notesPanel"></div>
@@ -33,7 +31,7 @@
     <h4>Bediening</h4>
     <div><kbd>→</kbd> <kbd>↓</kbd> <kbd>spatie</kbd> <kbd>PgDn</kbd> volgende</div>
     <div><kbd>←</kbd> <kbd>↑</kbd> <kbd>PgUp</kbd> vorige</div>
-    <div><kbd>1</kbd>–<kbd>6</kbd> spring naar hoofdstuk · <kbd>0</kbd> begin</div>
+    <div><kbd>1</kbd>–<kbd>4</kbd> spring naar hoofdstuk · <kbd>0</kbd> begin</div>
     <div><kbd>N</kbd> sprekersnotities · <kbd>T</kbd> timer start/pauze · <kbd>R</kbd> timer reset</div>
     <div><kbd>F</kbd> volledig scherm · <kbd>L</kbd> live game spelen (op game-slide)</div>
     <div><kbd>Esc</kbd> sluiten</div>
@@ -54,11 +52,11 @@
   <div class="glow a"></div><div class="glow b"></div>
   <div class="kicker" style="--accent:var(--lime)">Digital Delivery · kennissessie</div>
   <h1><span class="line"><span>Vibe</span></span><span class="line"><span><em>coding</em></span></span></h1>
-  <p class="sub">Zeven dingen gebouwd, geen regel code zelf geschreven<span class="cursor-blink"></span></p>
+  <p class="sub">Acht dingen gebouwd, geen regel code zelf geschreven<span class="cursor-blink"></span></p>
   <div class="meta">
     <span><b>Mark Clausing</b> · RTE/STE Alliander</span>
-    <span>oktober 2026</span>
-    <span>~30 min + vragen</span>
+    <span>december 2026</span>
+    <span>~22 min + vragen</span>
   </div>
   <div class="scroll-hint"><i></i> scroll of druk op spatie</div>
   <aside class="notes"><span class="t">Opening · 0:00</span>Welkom. Vandaag geen AI-training, maar een ervaringsverhaal: wat er gebeurt als iemand die al 20 jaar niet programmeert, AI-agents het werk laat doen. Aan het eind wil ik met jullie praten over wat dit betekent voor ons vak. <b>Vraag aan de zaal:</b> wie heeft er al eens iets gebouwd met Claude Code, Copilot of Cursor?</aside>
@@ -127,9 +125,9 @@
 <!-- ======================= 02 HOE IK BEGON ======================= -->
 <section class="slide opener ch-2" data-ch="2" id="ch2">
   <div class="num" data-parallax>02</div>
-  <div class="kicker r">Hoofdstuk 2 · 5 minuten</div>
+  <div class="kicker r">Hoofdstuk 2 · 4 minuten</div>
   <h2 class="r" style="--d:1">Een PO zonder <span class="serif hl">developers</span></h2>
-  <p class="lede r" style="--d:2">Wie ben ik, hoe begon het, en hoe ziet mijn proces er nu uit?</p>
+  <p class="lede r" style="--d:2">Wie ben ik, hoe begon het, en waarom kreeg de coach-app meer spelregels dan de games?</p>
 </section>
 
 <section class="slide ch-2" data-ch="2">
@@ -181,158 +179,97 @@
     <img class="frame r" style="--d:4" data-zoom src="assets/img/story.jpg" alt="Story uitgeschreven door Gemini">
     <img class="frame r" style="--d:5" data-zoom src="assets/img/jules.jpg" alt="Jules levert een PR op">
   </div>
-  <aside class="notes"><span class="t">Proces in het begin · ~1 min</span>Mijn rol schoof van business owner ("ik wil een chat") naar PO met acceptatiecriteria ("en er moeten tests bij"). Gemini schreef sprints uit, ik kopieerde ze naar Jules. Een <b>INSTRUCTIES.md</b> in de repo was de enige documentatie. Na elke prompt een endorfineshot als het werkte.</aside>
+  <aside class="notes"><span class="t">Proces in het begin · ~1 min</span>Mijn rol schoof van business owner ("ik wil een chat") naar PO met acceptatiecriteria ("en er moeten tests bij"). Gemini schreef sprints uit, ik kopieerde ze naar Jules. Een <b>INSTRUCTIES.md</b> in de repo was de enige documentatie: dat is het begin van wat nu de CLAUDE.md is. Na tien avonden stond er een werkende app op mijn telefoon, gebouwd terwijl ik voetbal keek. Na elke prompt een endorfineshot als het werkte.</aside>
 </section>
 
-<!-- App-evolutie: sticky, scroll-gestuurd -->
-<section class="evo ch-2" data-ch="2" id="evo" data-evo>
-  <span class="marker" style="top:0"></span>
-  <span class="marker" style="top:100vh"></span>
-  <span class="marker" style="top:200vh"></span>
-  <span class="marker" style="top:300vh"></span>
-  <div class="stick">
-    <div>
-      <div class="kicker">Hoe de app veranderde</div>
-      <div class="dots"><i></i><i></i><i></i><i></i></div>
-      <div class="steps">
-        <div class="stage-txt"><div class="big">10<small>avonden · 188 commits</small></div><p class="lede">Een chat met een coach, gekoppeld aan Strava en Apple Health. Gebouwd terwijl ik voetbal keek.</p></div>
-        <div class="stage-txt"><div class="big">15<small>avonden · 238 commits</small></div><p class="lede">Vibe Score op basis van slaap en HRV, blessuretracker, weer en voeding per training, periodisering naar doelen.</p></div>
-        <div class="stage-txt"><div class="big">20<small>avonden · 255 commits</small></div><p class="lede">Compleet redesign met Claude Design, Gemini en Claude. Licht, donker en automatisch.</p></div>
-        <div class="stage-txt"><div class="big">756<small>commits · 344 PR's · 75 dagen</small></div><p class="lede">Vier AI-providers (bring your own key), vier talen, meerdaagse events met weer per etappe, 1.171 tests.</p></div>
-      </div>
-    </div>
-    <div class="shots">
-      <div class="shot tri"><div class="phone"><img src="assets/img/vc10-1.jpg" alt=""></div><div class="phone"><img src="assets/img/vc10-2.jpg" alt=""></div><div class="phone"><img src="assets/img/vc10-3.jpg" alt=""></div></div>
-      <div class="shot tri"><div class="phone"><img src="assets/img/vc15-1.jpg" alt=""></div><div class="phone"><img src="assets/img/vc15-2.jpg" alt=""></div><div class="phone"><img src="assets/img/vc15-3.jpg" alt=""></div></div>
-      <div class="shot tri"><div class="phone"><img src="assets/img/vc20-1.jpg" alt=""></div><div class="phone"><img src="assets/img/vc20-2.jpg" alt=""></div><div class="phone"><img src="assets/img/vc20-3.jpg" alt=""></div></div>
-      <div class="shot tri"><div class="phone"><img src="assets/img/vc-now-1.jpg" alt=""></div><div class="phone"><img src="assets/img/vc-now-2.jpg" alt=""></div><div class="phone"><img src="assets/img/vc-now-3.jpg" alt=""></div></div>
-    </div>
-    <div class="progress"><i></i></div>
-  </div>
-  <aside class="notes"><span class="t">App-evolutie · ~1 min · scroll rustig door de 4 fases</span>10 avonden: werkende app op mijn telefoon. 15: steeds slimmere logica. 20: complete redesign. Nu, oktober: 756 commits en 344 gemergde PR's. Nog steeds geen regel zelf geschreven, maar elke regel wel door CI gecontroleerd.</aside>
-</section>
-
-<section class="slide ch-2" data-ch="2">
-  <div class="kicker r">Mijn proces nu</div>
-  <h2 class="r wide">Van chatbots aansturen naar <span class="hl">één opdracht geven</span></h2>
-  <div class="split wide-l" style="margin-top:2vh">
-    <div>
-      <div class="pipe">
-        <div class="node r" style="--d:1">Epic op de roadmap<small>ik</small></div><span class="arr">→</span>
-        <div class="node ai run r" style="--d:2;--i:0">Regie-agent<small>duur model, verdeelt in stories</small></div><span class="arr">→</span>
-        <div class="node ai run r" style="--d:3;--i:1">Story-agents<small>code + tests + docs</small></div><span class="arr">→</span>
-        <div class="node ai run r" style="--d:4;--i:2">Gestapelde PR's</div><span class="arr">→</span>
-        <div class="node ai run r" style="--d:5;--i:3">CI: lint · 1.171 tests · CodeQL<small>rood? fix-agent</small></div><span class="arr">→</span>
-        <div class="node me r" style="--d:6">Ik test op device &amp; merge<small>alleen ik mag mergen</small></div>
-      </div>
-      <ul class="list">
-        <li class="r" style="--d:7"><b>CLAUDE.md = de spelregels.</b> "Nooit direct op main", "elke tekst in vier talen", "gezondheidsdata nooit in logs".</li>
-        <li class="r" style="--d:8"><b>Documentatie hoort bij de feature.</b> Een PR zonder bijgewerkte docs is niet af.</li>
-        <li class="r" style="--d:9"><b>Een architectuur-viewer</b> voor mens én agent, met dezelfde data als JSON.</li>
-      </ul>
-    </div>
-    <div class="phone fit r from-right" style="--d:3;justify-self:center"><img src="assets/img/regie-agent.jpg" alt="Opdracht aan de regie-agent vanaf de telefoon"></div>
-  </div>
-  <aside class="notes"><span class="t">Proces nu · ~1 min</span>Rechts zie je een echte opdracht vanaf mijn telefoon: "Dirigeer Opus om de epic op te pakken, stapel de PR's, monitor de CI en laat fouten fixen. Ik wil het vanavond testen." Eén regie-agent (het duurste model) verdeelt het werk over goedkopere agents. Het voelt als een echt scrumteam: roadmap, PR's, CI, release-please, changelog.</aside>
-</section>
-
-<section class="slide ch-2" data-ch="2">
+<section class="slide ch-2 coach-slide" data-ch="2">
+  <div class="kicker r">VibeCoach · maart tot oktober 2026</div>
+  <h2 class="r wide" style="--d:1">Een echte <span class="hl" style="white-space:nowrap">iPhone-app</span></h2>
   <div class="split">
     <div>
-      <div class="kicker r">Security &amp; privacy</div>
-      <h2 class="r">Kwaliteit wordt <span class="hl">gecontroleerd</span>, niet gehoopt</h2>
-      <ul class="list">
-        <li class="r" style="--d:1"><b>Local-first:</b> gezondheidsdata blijft op de telefoon. API-keys in de iOS Keychain, niet in de code.</li>
-        <li class="r" style="--d:2"><b>Bring your own key:</b> de gebruiker kiest Gemini, OpenAI, Claude of Mistral.</li>
-        <li class="r" style="--d:3"><b>Elke PR door dezelfde poort</b>, juist die van de agent: SwiftLint, tests, CodeQL.</li>
-        <li class="r" style="--d:4"><b>Games &amp; RPG:</b> geheimen nooit in GitHub, achter Cloudflare Access.</li>
-      </ul>
-    </div>
-    <div class="r from-right" style="--d:2">
-      <div class="kicker">AI security review · juni 2026</div>
-      <h3>Multi-agent review, 8 dimensies, 47 bevindingen getrieerd</h3>
-      <div class="sev">
-        <div class="crit"><div class="n" data-count="0">0</div><div class="l">kritiek</div></div>
-        <div class="high"><div class="n" data-count="0">0</div><div class="l">hoog</div></div>
-        <div class="med"><div class="n" data-count="4">4</div><div class="l">medium</div></div>
-        <div class="low"><div class="n" data-count="9">9</div><div class="l">laag</div></div>
+      <div class="stats r" style="--d:2;--cols:3">
+        <div class="stat"><div class="n" data-count="756">756</div><div class="l">commits</div></div>
+        <div class="stat"><div class="n" data-count="344">344</div><div class="l">PR's in 75 dagen</div></div>
+        <div class="stat"><div class="n" data-count="1336" data-fmt>1.336</div><div class="l">tests op elke PR</div></div>
       </div>
-      <p class="callout"><b>Maar:</b> de agent had gezondheidsdata in debug-logs van release-builds laten staan. Gebouwd door AI, ge-audit door AI, <b>besloten door een mens.</b></p>
+      <div class="lessons traits">
+        <div class="lesson r" style="--d:3"><span class="no">01</span><div><b>iOS native</b><small>Swift, SwiftUI en SwiftData: 34.291 regels, gebouwd in Xcode en getest op mijn eigen telefoon.</small></div></div>
+        <div class="lesson r" style="--d:4"><span class="no">02</span><div><b>Veel integraties</b>
+          <div class="chips"><span class="chip on">Apple HealthKit</span><span class="chip on">Strava via een Cloudflare Worker</span><span class="chip on">Gemini · OpenAI · Claude · Mistral</span><span class="chip">weer langs de route</span><span class="chip">achtergrondtaken en push</span></div></div></div>
+        <div class="lesson r" style="--d:5"><span class="no">03</span><div><b>Een uitgebreide test-suite</b><small>1.310 unit-tests en 26 UI-tests in de simulator: 19.260 regels testcode naast 34.291 regels app.</small></div></div>
+      </div>
+    </div>
+    <div class="phones r from-right" style="--d:3">
+      <div class="phone"><img src="assets/img/vc-now-1.jpg" alt="Een training met hartslag en vermogen"></div>
+      <div class="phone"><img src="assets/img/vc-now-2.jpg" alt="Het weekplan met een meerdaagse fietstocht en het weer per etappe"></div>
+      <div class="phone"><img src="assets/img/vc-now-3.jpg" alt="Het atletenprofiel en de taalkeuze"></div>
     </div>
   </div>
-  <aside class="notes"><span class="t">Security · ~1 min · rond 7:00 ben je hier klaar</span>De vraag die jullie natuurlijk hebben: is het veilig? Ik heb een AI security review laten draaien met meerdere agents die elkaars bevindingen tegen de code verifiëren. Geen kritieke of hoge issues. Wel dingen die een mens had moeten zien, zoals de prompt met gezondheidsdata in de logs. <b>Les:</b> AI vindt ook AI-fouten, maar iemand moet de vragen stellen.</aside>
+  <aside class="notes"><span class="t">Wat de coach-app bijzonder maakt · ~1 min</span>De games die zo komen zijn browserspelletjes. De coach-app is een <b>native iPhone-app</b> in Swift, en dat is lastiger voor een agent: Xcode-projecten, de simulator, HealthKit-rechten, achtergrondtaken. Hij praat ook met veel systemen: Apple Health, Strava (het geheim staat in een Cloudflare Worker, niet in de app), vier AI-providers waarvoor je je eigen sleutel meebrengt, en het weer langs de route van een meerdaagse tocht. Daarom de uitgebreide test-suite: <b>1.310 unit-tests en 26 UI-tests</b> op elke pull request. Gezondheidsdata blijft op de telefoon, API-sleutels staan in de Keychain.</aside>
 </section>
 
 <section class="slide ch-2 checks-slide" data-ch="2">
-  <div class="kicker r">Een willekeurige PR · #366 · 1 oktober</div>
-  <h2 class="r wide">Elke PR door <span class="hl">dezelfde poort</span></h2>
-  <p class="lede r" style="--d:1">Een fix van de agent: 6 bestanden, +198 regels. Dit is wat GitHub er automatisch mee doet, als hobbyproject op een gratis account.</p>
+  <div class="kicker r">Het verschil met de games</div>
+  <h2 class="r wide">Meer harness: de spelregels staan <span class="hl">in de repo</span></h2>
+  <p class="lede r" style="--d:1">De games bouwde ik zonder CLAUDE.md. De coach-app heeft er een van 334 regels, en elke pull request gaat door dezelfde poort.</p>
   <div class="checks-grid">
-    <div class="gh r" style="--d:1">
-      <div class="gh-head"><span class="ic ok big">✓</span><div><b>All checks have passed</b><small>8 successful, 1 neutral check</small></div></div>
-      <div class="chk r" style="--d:2"><span class="ic ok">✓</span><div><b>iOS CI / Doc Consistency</b><small>docs en architectuur-viewer kloppen met de code</small></div><span class="dur">4s</span></div>
-      <div class="chk r" style="--d:2"><span class="ic ok">✓</span><div><b>CodeQL / Analyze (actions)</b><small>security-scan van de workflows zelf</small></div><span class="dur">44s</span></div>
-      <div class="chk r" style="--d:3"><span class="ic ok">✓</span><div><b>iOS CI / Unit Tests</b><small>de logica: modellen, services, viewmodels</small></div><span class="dur">4m 59s</span></div>
-      <div class="chk r" style="--d:3"><span class="ic ok">✓</span><div><b>CodeQL / Analyze (swift)</b><small>security-scan van alle Swift-code</small></div><span class="dur">25m 5s</span></div>
-      <div class="chk r" style="--d:4"><span class="ic ok">✓</span><div><b>iOS CI / SwiftLint</b><small>stijl en verboden patronen, strict</small></div><span class="dur">19s</span></div>
-      <div class="chk r" style="--d:4"><span class="ic ok">✓</span><div><b>iOS CI / Concurrency Guard</b><small>geen nieuwe data-race-waarschuwingen</small></div><span class="dur">1m 14s</span></div>
-      <div class="chk r" style="--d:5"><span class="ic ok">✓</span><div><b>iOS CI / UI Tests</b><small>de happy paths in de simulator</small></div><span class="dur">14m 58s</span></div>
-      <div class="chk r" style="--d:5"><span class="ic ok">✓</span><div><b>iOS CI / Coverage Report</b><small>dekking per laag, als rapport</small></div><span class="dur">21s</span></div>
-      <div class="chk r" style="--d:6"><span class="ic neu">◦</span><div><b>code scanning / CodeQL</b><small>samenvatting van de meldingen</small></div><span class="dur">2s</span></div>
+    <div class="md r" style="--d:2">
+      <div class="md-head"><b>CLAUDE.md</b><span>334 regels · 15 hoofdstukken</span></div>
+      <ol>
+        <li><span>§0</span><div>Autonomous context management<small>Claude houdt dit bestand en de docs zelf bij als hij iets leert</small></div></li>
+        <li><span>§2</span><div>SwiftData strictness<small>elke modelwijziging een schema-migratie, sinds een update in mei lokale data wiste</small></div></li>
+        <li><span>§6</span><div>Testing policy<small>logica krijgt unit-tests, elke happy path een UI-test</small></div></li>
+        <li><span>§7</span><div>Documentation discipline<small>een PR zonder bijgewerkte docs en architectuur-viewer is niet af</small></div></li>
+        <li><span>§8</span><div>Git workflow<small>nooit direct op main, één fix per PR; de agent opent de PR, ik merge</small></div></li>
+        <li><span>§11</span><div>Logger &amp; privacy discipline<small>gezondheidsdata nooit leesbaar in logs, sinds CodeQL er een geboortedatum in vond</small></div></li>
+      </ol>
+      <div class="md-foot">+ nog negen hoofdstukken, van zomertijd tot vier talen</div>
     </div>
     <div>
-      <div class="gantt r" style="--d:2">
-        <div class="g-axis"><span>0</span><span>5 min</span><span>10 min</span><span>15 min</span><span>20 min</span><span>25 min</span></div>
-        <div class="g-row"><span class="g-lbl">Doc Consistency</span><div class="g-track"><i class="bar" style="--l:0.00%;--w:0.70%;--i:0"></i></div></div>
-        <div class="g-row"><span class="g-lbl">Analyze (actions)</span><div class="g-track"><i class="bar" style="--l:0.00%;--w:2.91%;--i:1"></i></div></div>
-        <div class="g-row"><span class="g-lbl">Unit Tests</span><div class="g-track"><i class="bar" style="--l:0.40%;--w:19.79%;--i:2"></i></div></div>
-        <div class="g-row"><span class="g-lbl">Analyze (swift)</span><div class="g-track"><i class="bar long" style="--l:0.40%;--w:99.60%;--i:3"></i></div></div>
-        <div class="g-row"><span class="g-lbl">SwiftLint</span><div class="g-track"><i class="bar" style="--l:3.64%;--w:1.26%;--i:4"></i></div></div>
-        <div class="g-row"><span class="g-lbl">Concurrency Guard</span><div class="g-track"><i class="bar" style="--l:5.56%;--w:4.90%;--i:5"></i></div></div>
-        <div class="g-row"><span class="g-lbl">UI Tests</span><div class="g-track"><i class="bar long" style="--l:21.58%;--w:59.43%;--i:6"></i></div></div>
-        <div class="g-row"><span class="g-lbl">Coverage Report</span><div class="g-track"><i class="bar" style="--l:81.60%;--w:1.39%;--i:7"></i></div></div>
-        <div class="g-row"><span class="g-lbl">CodeQL</span><div class="g-track"><i class="bar neu" style="--l:2.32%;--w:0.70%;--i:8"></i></div></div>
-        <div class="g-merge" style="--m:0.0854"><span>gemerged na 2 min</span></div>
+      <div class="gh r" style="--d:3">
+        <div class="gh-head"><span class="ic ok big">✓</span><div><b>All checks have passed</b><small>PR #366 · 8 successful checks</small></div></div>
+        <div class="chk"><span class="ic ok">✓</span><div><b>iOS CI / Doc Consistency</b><small>docs en architectuur-viewer kloppen met de code</small></div><span class="dur">4s</span></div>
+        <div class="chk"><span class="ic ok">✓</span><div><b>iOS CI / SwiftLint</b><small>stijl en verboden patronen, strict</small></div><span class="dur">19s</span></div>
+        <div class="chk"><span class="ic ok">✓</span><div><b>iOS CI / Concurrency Guard</b><small>geen nieuwe data-race-waarschuwingen</small></div><span class="dur">1m 14s</span></div>
+        <div class="chk"><span class="ic ok">✓</span><div><b>iOS CI / Unit Tests</b><small>1.310 tests: modellen, services, viewmodels</small></div><span class="dur">4m 59s</span></div>
+        <div class="chk"><span class="ic ok">✓</span><div><b>iOS CI / UI Tests</b><small>26 happy paths in de simulator</small></div><span class="dur">14m 58s</span></div>
+        <div class="chk"><span class="ic ok">✓</span><div><b>iOS CI / Coverage Report</b><small>dekking per laag, als rapport</small></div><span class="dur">21s</span></div>
+        <div class="chk"><span class="ic ok">✓</span><div><b>CodeQL / Analyze (swift)</b><small>security-scan van alle Swift-code</small></div><span class="dur">25m 5s</span></div>
+        <div class="chk"><span class="ic ok">✓</span><div><b>CodeQL / Analyze (actions)</b><small>security-scan van de workflows zelf</small></div><span class="dur">44s</span></div>
       </div>
-      <div class="chips r" style="--d:4">
-        <span class="chip on">secret scanning + push protection</span>
-        <span class="chip on">Dependabot security updates</span>
-        <span class="chip on">CodeQL elke maandag</span>
-        <span class="chip on">release-please: versie + changelog uit de PR-titel</span>
-        <span class="chip">1.647 CI-runs</span>
-      </div>
-      <p class="callout honest r" style="--d:5"><b>Eerlijk is eerlijk:</b> branch protection staat níet aan. De checks draaien op elke PR, maar mergen gebeurt op afspraak (CLAUDE.md en ikzelf). Van de laatste 60 PR's werden er 12 gemerged voordat alles klaar was, zoals deze. Alle 60 werden uiteindelijk groen.</p>
     </div>
   </div>
-  <aside class="notes"><span class="t">Quality gates · ~1 min</span>Voor wie met GitHub werkt: dit draait automatisch op <b>elke</b> pull request, ook (juist) die van de agent. Lint, docs-check, een concurrency-baseline, unit- en UI-tests, coverage, en twee CodeQL-scans: op de code én op de workflows zelf. Parallel waar het kan, op volgorde waar het moet. Repo-breed staan secret scanning met push protection en Dependabot aan. <b>Vraag aan de zaal: hoeveel van onze teams hebben dit op elke PR?</b> En de stap die ik zelf nog niet heb gezet, en die change management wél zou eisen: van deze checks <b>required checks</b> maken, zodat rood technisch niet te mergen is. Deze PR werd na twee minuten gemerged, toen de UI-tests nog liepen.</aside>
+  <p class="callout honest r" style="--d:4"><b>Eerlijk is eerlijk:</b> branch protection staat níet aan. Mergen gebeurt op afspraak, en deze PR ging erin terwijl de UI-tests nog liepen.</p>
+  <aside class="notes"><span class="t">Harness · ~1,5 min · rond 6:00 ben je hier klaar</span>Het grote verschil met de games: die bouwde ik met een goede prompt en screenshots, zonder CLAUDE.md. De coach-app heeft een <b>CLAUDE.md van 334 regels</b>, de spelregels voor de agent. Veel regels zijn littekens: een update die in mei lokale data wiste, een geboortedatum die leesbaar in de log stond (gevonden door CodeQL). Claude werkt het bestand zelf bij. Rechts de poort die erbij hoort: op <b>elke</b> pull request lint, een docs-check, een concurrency-baseline, unit- en UI-tests, coverage en twee CodeQL-scans. Mijn werkwijze nu: één regie-agent (het duurste model) verdeelt een epic over goedkopere agents, die gestapelde PR's maken; ik test op mijn telefoon en merge. <b>Vraag aan de zaal:</b> hoeveel van onze teams hebben dit op elke PR? En de stap die change management wél zou eisen: van deze checks <b>required checks</b> maken, zodat rood technisch niet te mergen is.</aside>
 </section>
 
 <!-- ======================= 03 GAMES ======================= -->
 <section class="slide opener ch-3" data-ch="3" id="ch3">
   <div class="num" data-parallax>03</div>
-  <div class="kicker r">Hoofdstuk 3 · 8 minuten</div>
+  <div class="kicker r">Hoofdstuk 3 · 10 minuten</div>
   <h2 class="r arcade-title" style="--d:1;max-width:none">INSERT COIN</h2>
   <p class="lede r" style="--d:2">Toen werden de modellen beter. Zomer 2026: wat als ik iets bouw dat <i>niet</i> nuttig is, maar wel heel moeilijk?</p>
   <div class="stats r" style="--d:3;--cols:4">
-    <div class="stat"><div class="n" data-count="6">6</div><div class="l">games in 8 weken</div></div>
-    <div class="stat"><div class="n" data-count="461">461</div><div class="l">commits</div></div>
-    <div class="stat"><div class="n" data-count="117493" data-fmt>117.493</div><div class="l">regels code</div></div>
+    <div class="stat"><div class="n" data-count="7">7</div><div class="l">games in 15 weken</div></div>
+    <div class="stat"><div class="n" data-count="868">868</div><div class="l">commits</div></div>
+    <div class="stat"><div class="n" data-count="211291" data-fmt>211.291</div><div class="l">regels code</div></div>
     <div class="stat"><div class="n" data-count="0">0</div><div class="l">npm-packages in de browsergames</div></div>
   </div>
 </section>
 
 <section class="slide ch-3" data-ch="3">
   <div class="kicker r">Het arcadehal-overzicht</div>
-  <h2 class="r wide">Zes games, <span class="hl">zes lessen</span></h2>
+  <h2 class="r wide">Zeven games, <span class="hl">zeven lessen</span></h2>
   <div class="game-grid">
     <a class="gcard r zoom" style="--d:1" href="#g-soccer"><img src="assets/img/soccer-gameplay.jpg" alt=""><div class="cap"><b>WEBSOCCER</b><span>8-bit nostalgie</span></div></a>
     <a class="gcard r zoom" style="--d:2" href="#g-racing"><img src="assets/img/racing-gameplay.jpg" alt=""><div class="cap"><b>WEBRACING</b><span>zelfde motor, ander spel</span></div></a>
     <a class="gcard r zoom" style="--d:3" href="#g-type"><img src="assets/img/type-beam.jpg" alt=""><div class="cap"><b>WEBTYPE</b><span>één prompt</span></div></a>
     <a class="gcard r zoom" style="--d:4" href="#g-track"><img src="assets/img/track-banked.jpg" alt=""><div class="cap"><b>WEBTRACK</b><span>3D in de browser</span></div></a>
     <a class="gcard r zoom" style="--d:5" href="#g-ta"><img src="assets/img/ta-swarm.jpg" alt=""><div class="cap"><b>ARTICLE 5</b><span>een paar prompts</span></div></a>
-    <a class="gcard r zoom" style="--d:6" href="#g-rpg"><img src="assets/img/rpg-titelscherm-3d.jpg" alt=""><div class="cap"><b>PROMPT MACHINA</b><span>6 vrienden, 1 repo</span></div></a>
+    <a class="gcard r zoom" style="--d:6" href="#g-war"><img src="assets/img/ww-bouwen.jpg" alt=""><div class="cap"><b>WEBWAR</b><span>een harness voor een spel</span></div></a>
+    <a class="gcard r zoom" style="--d:7" href="#g-rpg"><img src="assets/img/rpg-titelscherm-3d.jpg" alt=""><div class="cap"><b>PROMPT MACHINA</b><span>6 vrienden, 1 repo</span></div></a>
   </div>
-  <aside class="notes"><span class="t">03 · Overzicht · ~30 sec</span>Zes games, elk met een eigen les. Ik loop ze snel langs en laat ze vooral zien. Tijd over? Druk op <b>L</b> om een game live te spelen.</aside>
+  <aside class="notes"><span class="t">03 · Overzicht · ~30 sec</span>Zeven games, elk met een eigen les. Ik loop ze snel langs en laat ze vooral zien. Tijd over? Druk op <b>L</b> om een game live te spelen.</aside>
 </section>
 
 <!-- WEBSOCCER -->
@@ -502,19 +439,55 @@
   <aside class="notes"><span class="t">Article 5 · ~1,5 min</span>De les: <b>elk nieuw model verschuift wat "een paar prompts" oplevert</b>. Dit is de eerste game die ik met Opus 5.5 maakte. Eerste commit om 16:11 was al het complete spel; om 16:40 stond het scorebord live en was de rand van de kaart mist in plaats van een afgrond. Drie commits. Vergelijk dat met 99 commits voor WebTrack een maand eerder.</aside>
 </section>
 
+<!-- WEBWAR -->
+<section class="slide game ch-3" data-ch="3" id="g-war">
+  <div class="head">
+    <div><div class="kicker r">Game 6 · 27 tot 30 november 2026</div><h2 class="r arcade-title">WEBWAR</h2></div>
+    <div class="tagline r" style="--d:1">Een strategiespel, vier dagen, vijf versies</div>
+  </div>
+  <div class="body">
+    <div class="r zoom" style="--d:2">
+      <div class="screen" data-video="assets/video/webwar.mp4" data-live="https://markclausing.github.io/webwar/" data-title="WebWar">
+        <span class="badge rec">bouwen en verdedigen · met de muis</span>
+        <div class="slides">
+          <img src="assets/img/ww-bouwen.jpg" alt=""><img src="assets/img/ww-verdediging.jpg" alt=""><img src="assets/img/ww-draak.jpg" alt=""><img src="assets/img/ww-winter.jpg" alt="">
+        </div>
+        <button class="live">▶ SPEEL LIVE</button>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="stats r" style="--d:3;--cols:2">
+        <div class="stat"><div class="n" data-count="81">81</div><div class="l">commits</div></div>
+        <div class="stat"><div class="n" data-count="38">38</div><div class="l">pull requests</div></div>
+        <div class="stat"><div class="n" data-count="15255" data-fmt>15.255</div><div class="l">regels eigen code</div></div>
+        <div class="stat"><div class="n" data-count="5">5</div><div class="l">versies: v0.1 tot v0.5</div></div>
+      </div>
+      <div class="term bot r" style="--d:4">
+        <div class="ln h" style="--i:0">⚖️ Balans-toernooi · commentaar bij PR #99</div>
+        <div class="ln" style="--i:1"><span class="t">200 partijen</span>20 kaarten, oud tegen nieuw</div>
+        <div class="ln" style="--i:2"><span class="t">moeilijk–moeilijk</span>speler 1 wint 50% <span class="warn">−30 ⚠</span></div>
+        <div class="ln" style="--i:3"><span class="t">volkeren</span>Koninkrijk wint 65% <span class="warn">doel 40–60% ⚠</span></div>
+        <div class="ln" style="--i:4"><span class="t">startpositie</span>speler 1 wint 45% ✓</div>
+      </div>
+      <p class="callout r" style="--d:5">Balans test je niet met de hand. Dus speelt de computer bij <b>elke PR 200 partijen tegen zichzelf</b>, en zet het verschil bij de PR.</p>
+    </div>
+  </div>
+  <aside class="notes"><span class="t">WebWar · ~1,5 min</span>Het nieuwste spel, eind november: een real-time strategy in de browser (three.js), met twee volkeren, helden met eindspreuken, vijf kaarten met weer en dag en nacht, online tegen een vriend en ook op je telefoon. In de video: boeren delven goud en hakken hout, de speler zet een boerderij neer, en dan valt het Maanhof de houthakkers aan. De speler zoomt uit, schuift de camera naar de aanval, zoomt in en stuurt de Kampioen en een paar soldaten erop af. De les: <b>ook een spel krijgt een harness</b>. De roadmap tot v1.0 staat als mijlpalen in GitHub; v0.1 tot v0.5 (34 issues) waren in vier dagen af. Balans kun je niet met de hand testen, dus speelt de computer bij elke pull request 200 partijen tegen zichzelf, op de oude én de nieuwe versie, en zet het verschil als commentaar bij de PR. Plus 54 simulatietests. Dezelfde gedachte als de CI van de coach-app.</aside>
+</section>
+
 <!-- PROMPT MACHINA / PHK-RPG -->
 <section class="slide rpg-hero ch-3" data-ch="3" id="g-rpg" style="--accent:var(--amber)">
   <div class="bg" data-parallax style="background-image:url(assets/img/rpg-whitestone-avond.jpg)"></div>
   <div class="rpg-split">
     <div>
-      <div class="kicker r">Game 6 · oktober 2026 · PHK-RPG</div>
+      <div class="kicker r">Game 7 · sinds oktober 2026 · PHK-RPG</div>
       <h2 class="rpg-title r" style="--d:1">Prompt<br>Machina</h2>
       <p class="lede r" style="--d:2">Een rollenspel in de geest van <i>Baldur's Gate 3</i>, waarin de personages <b style="color:var(--ink)">écht met je praten</b>. Een AI speelt ze, zoals een goede spelleider aan tafel.</p>
       <div class="stats r" style="--d:3;--cols:2;max-width:560px">
         <div class="stat"><div class="n" data-count="6">6</div><div class="l">vrienden op GitHub</div></div>
-        <div class="stat"><div class="n" data-count="384">384</div><div class="l">issues: ideeën, bugs, vragen</div></div>
-        <div class="stat"><div class="n" data-count="409">409</div><div class="l">pull requests</div></div>
-        <div class="stat"><div class="n" data-count="33">33</div><div class="l">dagen oud</div></div>
+        <div class="stat"><div class="n" data-count="445">445</div><div class="l">issues: ideeën, bugs, vragen</div></div>
+        <div class="stat"><div class="n" data-count="499">499</div><div class="l">pull requests</div></div>
+        <div class="stat"><div class="n" data-count="62">62</div><div class="l">dagen oud</div></div>
       </div>
       <div class="avatars r" style="--d:4">
         <div class="a" data-gh="markclausing">M</div><div class="a">R</div><div class="a">W</div><div class="a">P</div><div class="a">J</div><div class="a">T</div>
@@ -530,7 +503,7 @@
       <div class="chips"><span class="chip on">three.js WebGPU</span><span class="chip">Gemini speelt de NPC's</span><span class="chip">Cloudflare Workers</span><span class="chip">D&amp;D 5e-regels</span></div>
     </div>
   </div>
-  <aside class="notes"><span class="t">Prompt Machina · ~3 min (2 slides)</span>De hoogste ambitie: een 3D-RPG met AI-gestuurde personages, alleen of samen te spelen. In de video: het titelscherm met de helden boven Whitestone, de winkelstraat naar de Sun Tree, de Cinder King die als eindbaas uit de krater oprijst (een gevecht volgens de D&amp;D-regels), en een gesprek met herbergier Del dat <b>live door Gemini</b> wordt geschreven. Het bijzondere: het is een <b>samenwerking van zes vrienden</b>, de meesten geen programmeur. Robert verzon de naam. Iedereen draagt bij via GitHub-issues.</aside>
+  <aside class="notes"><span class="t">Prompt Machina · ~3 min (2 slides)</span>De hoogste ambitie: een 3D-RPG met AI-gestuurde personages, alleen of samen te spelen. In de video: het titelscherm met de helden boven Whitestone, de winkelstraat naar de Sun Tree, de Cinder King die als eindbaas uit de krater oprijst (een gevecht volgens de D&amp;D-regels), en een gesprek met herbergier Del dat <b>live door Gemini</b> wordt geschreven. Sinds begin november kwam er onder meer bij: akte 3 is rond (zes avonturen rond de dwergenstad Kraghammer), eindbazen krijgen een tweede fase, helden kiezen een feat, en bij de worpen die ertoe doen rolt er een dobbelsteen in beeld. Het bijzondere: het is een <b>samenwerking van zes vrienden</b>, de meesten geen programmeur. Robert verzon de naam. Iedereen draagt bij via GitHub-issues.</aside>
 </section>
 
 <section class="slide ch-3" data-ch="3" style="--accent:var(--amber)">
@@ -549,14 +522,14 @@
     <figure class="s2 r" style="--d:6"><img data-zoom src="assets/img/rpg-cinder-king.jpg" alt="" style="object-position:center 68%"><figcaption>eindbaas: de Cinder King (SRD 5.1)</figcaption></figure>
     <figure class="s2 r" style="--d:7"><img data-zoom src="assets/img/rpg-westruun.jpg" alt=""><figcaption>samen spelen, in Westruun</figcaption></figure>
   </div>
-  <aside class="notes"><span class="t">Werkwijze RPG · rond 15:00 ben je hier klaar</span>Dit is de echte les voor ons: <b>de bottleneck verschuift van bouwen naar beslissen</b>. Claude bouwt sneller dan zes mensen kunnen reviewen en testen. We moesten afspraken maken: wie keurt goed, hoeveel approvers per grootte, je eigen idee goedkeuren telt niet. Dat is gewoon… governance. Herkenbaar?</aside>
+  <aside class="notes"><span class="t">Werkwijze RPG · rond 16:00 ben je hier klaar</span>Dit is de echte les voor ons: <b>de bottleneck verschuift van bouwen naar beslissen</b>. Claude bouwt sneller dan zes mensen kunnen reviewen en testen. We moesten afspraken maken: wie keurt goed, hoeveel approvers per grootte, je eigen idee goedkeuren telt niet. Dat is gewoon… governance. Herkenbaar?</aside>
 </section>
 
-<!-- ======================= 04 LEARNINGS ======================= -->
+<!-- ======================= 04 WAT HET BETEKENT ======================= -->
 <section class="slide opener ch-4" data-ch="4" id="ch4">
   <div class="num" data-parallax>04</div>
-  <div class="kicker r">Hoofdstuk 4 · 4 minuten</div>
-  <h2 class="r" style="--d:1">Wat ik <span class="serif hl">geleerd</span> heb</h2>
+  <div class="kicker r">Hoofdstuk 4 · 6 minuten</div>
+  <h2 class="r" style="--d:1">Wat het <span class="serif hl">betekent</span></h2>
   <p class="lede r" style="--d:2">De agent is nooit de bottleneck. De mens wel.</p>
 </section>
 
@@ -590,41 +563,18 @@
       </div>
     </div>
   </div>
-  <aside class="notes"><span class="t">04 · De bottleneck · ~3 min · rond 19:00 ben je hier klaar</span>Eén ding heb ik vooral geleerd: <b>de bottleneck zit niet meer in de code</b>. Bouwen is niet meer schaars, en elk nieuw model maakt het nog goedkoper. Wat niet meeschaalt, is de mens die moet begrijpen, testen en beslissen. Met zes mensen in Prompt Machina is de agent nooit de bottleneck; afstemming en testen wel. Wat helpt: het project een geheugen geven (docs zijn niet meer voor mensen alleen), kwaliteit afdwingen met checks die rood echt tegenhouden (bij mij nog op afspraak, dat is de volgende stap), en een architectuur-viewer die per bouwsteen het verhaal vertelt. En: ik betaal nu voor tokens zoals een team voor uren, een duur model voor regie en een goedkoop model voor uitvoering. <b>Vraag aan de zaal:</b> waar staat bij jullie team de wachtrij?</aside>
+  <aside class="notes"><span class="t">04 · De bottleneck · ~2 min · rond 18:00 ben je hier klaar</span>Eén ding heb ik vooral geleerd: <b>de bottleneck zit niet meer in de code</b>. Bouwen is niet meer schaars, en elk nieuw model maakt het nog goedkoper. Wat niet meeschaalt, is de mens die moet begrijpen, testen en beslissen. Met zes mensen in Prompt Machina is de agent nooit de bottleneck; afstemming en testen wel. Wat helpt: het project een geheugen geven (docs zijn niet meer voor mensen alleen), kwaliteit afdwingen met checks die rood echt tegenhouden (bij mij nog op afspraak, dat is de volgende stap), en een architectuur-viewer die per bouwsteen het verhaal vertelt. En: ik betaal nu voor tokens zoals een team voor uren, een duur model voor regie en een goedkoop model voor uitvoering. <b>Vraag aan de zaal:</b> waar staat bij jullie team de wachtrij?</aside>
 </section>
 
-<!-- ======================= 05 OUTPUT ≠ OUTCOME ======================= -->
-<section class="slide opener ch-5" data-ch="5" id="ch5">
-  <div class="num" data-parallax>05</div>
-  <div class="kicker r">Hoofdstuk 5 · 6 minuten</div>
-  <h2 class="r" style="--d:1">Output is gratis geworden. <span class="serif hl">Outcome</span> niet.</h2>
-  <p class="lede r" style="--d:2">Wat gebeurt er met een organisatie als bouwen geen bottleneck meer is?</p>
-  <aside class="notes"><span class="t">05 · Output ≠ outcome · 6 min</span>Tot nu toe ging het over wat ik kon <b>maken</b>. Dit hoofdstuk gaat over de vraag die daarna komt: heeft het ook iets <b>opgeleverd</b>? Mijn stelling: vibe coding lost een probleem op dat we al niet hadden, en maakt een probleem dat we wél hadden groter.</aside>
-</section>
-
-<section class="slide ch-5" data-ch="5">
-  <div class="kicker r">Drie woorden die we door elkaar gebruiken</div>
-  <h2 class="r wide">Opleveren is niet hetzelfde als <span class="hl">bereiken</span></h2>
-  <div class="chain">
-    <div class="link out r" style="--d:1"><div class="t">Output</div><h3>Wat we maken</h3><p>Features, pull requests, story points, releases.</p><div class="ex">→ hier maakt AI ons tien keer sneller</div></div>
-    <div class="arr r" style="--d:2">→</div>
-    <div class="link oc r" style="--d:3"><div class="t">Outcome</div><h3>Wat er verandert</h3><p>Het gedrag van mensen: de planner die sneller een monteur inzet, de klant die eerder aangesloten is.</p><div class="ex">→ hier wordt het niet sneller van</div></div>
-    <div class="arr r" style="--d:4">→</div>
-    <div class="link im r" style="--d:5"><div class="t">Impact</div><h3>Waarom we het doen</h3><p>Meer ruimte op het net, lagere kosten, een veiliger net.</p><div class="ex">→ daar worden we op afgerekend</div></div>
-  </div>
-  <div class="cite r" style="--d:6"><div class="av">JP</div><div><b>“Your job is to minimize output, and maximize outcome and impact.”</b>Jeff Patton, <i>User Story Mapping</i></div></div>
-  <aside class="notes"><span class="t">Definities · ~45 sec</span>Joshua Seiden definieert een outcome als <b>een verandering in gedrag die tot resultaat leidt</b>. Output is wat wij maken; outcome is wat er bij een ander verandert. AI maakt de linkerkolom bijna gratis. De middelste en rechterkolom gaan geen dag sneller: mensen veranderen niet in het tempo van een agent.</aside>
-</section>
-
-<section class="slide ch-5" data-ch="5">
+<section class="slide ch-5" data-ch="4">
   <div class="split wide-r">
     <div>
-      <div class="kicker r">De schaar</div>
+      <div class="kicker r">Output ≠ outcome</div>
       <h2 class="r">Bouwen versnelt. <span class="hl">Valideren</span> niet.</h2>
       <ul class="list">
-        <li class="r" style="--d:2"><b>Elke feature is een hypothese</b> tot je hebt gemeten dat hij werkt. Tot die tijd is het voorraad, en in Lean is voorraad verspilling.</li>
-        <li class="r" style="--d:3"><b>Mijn eigen app:</b> 344 PR's in 75 dagen, en precies één gebruiker die valideert: ik. Of ik fitter word van de coach, weet ik pas na de marathon.</li>
-        <li class="r" style="--d:4"><b>De bottleneck verschuift</b> naar meten, leren en beslissen. Wie de bouw blijft optimaliseren, optimaliseert de verkeerde stap.</li>
+        <li class="r" style="--d:2"><b>Output is wat we maken:</b> features, pull requests, releases. <b>Outcome is wat er bij een ander verandert:</b> de planner die sneller een monteur inzet. AI maakt het eerste bijna gratis; het tweede gaat geen dag sneller.</li>
+        <li class="r" style="--d:3"><b>Elke feature is een hypothese</b> tot je hebt gemeten dat hij werkt. Tot die tijd is het voorraad, en in Lean is voorraad verspilling.</li>
+        <li class="r" style="--d:4"><b>Mijn eigen app:</b> 344 PR's in 75 dagen, en precies één gebruiker die valideert: ik. Of ik fitter word van de coach, weet ik pas na de marathon.</li>
       </ul>
     </div>
     <div class="r" style="--d:2">
@@ -642,83 +592,10 @@
       <p class="muted mono" style="font-size:.66em;margin-top:6px">Illustratie, geen meting</p>
     </div>
   </div>
-  <aside class="notes"><span class="t">De schaar · ~1 min</span>Dit is de kern. De bovenste lijn is wat we kunnen bouwen: die is in twee jaar door het dak gegaan. De onderste is wat we kunnen valideren: gebruikers spreken, data verzamelen, het effect op de business zien. Die lijn stijgt nauwelijks. Alles daartussen is <b>onbewezen voorraad</b>: software die af is, maar waarvan niemand weet of hij iets oplevert. Mijn eigen voorbeeld: 344 PR's, één gebruiker.</aside>
+  <aside class="notes"><span class="t">Output ≠ outcome · ~1,5 min</span>Tot nu toe ging het over wat ik kon <b>maken</b>. De vraag die daarna komt: heeft het ook iets <b>opgeleverd</b>? Joshua Seiden noemt een outcome <b>een verandering in gedrag die tot resultaat leidt</b>, en Jeff Patton zegt: <i>"Your job is to minimize output, and maximize outcome and impact."</i> De bovenste lijn is wat we kunnen bouwen: die is in twee jaar door het dak gegaan. De onderste is wat we kunnen valideren: gebruikers spreken, data verzamelen, het effect op de business zien. Die lijn stijgt nauwelijks. Alles daartussen is <b>onbewezen voorraad</b>: software die af is, maar waarvan niemand weet of hij iets oplevert.</aside>
 </section>
 
-<section class="slide ch-5" data-ch="5">
-  <div class="kicker r">Wat het onderzoek zegt</div>
-  <h2 class="r wide">Meer output <span class="hl">voelt</span> als vooruitgang</h2>
-  <div class="evidence">
-    <div class="ev r" style="--d:1">
-      <div class="src">DORA · Accelerate State of DevOps 2024</div>
-      <div class="vs"><div class="big">−7,2%<small> stabiliteit</small></div><div class="big">−1,5%<small> doorvoer</small></div></div>
-      <p>Bij 25% meer AI-gebruik in teams. De verklaring: AI maakt het makkelijk om meer code tegelijk te schrijven, en grotere batches geven meer risico.</p>
-    </div>
-    <div class="ev r" style="--d:2">
-      <div class="src">METR · gerandomiseerde studie, 2025</div>
-      <div class="vs"><div class="big">19%<small> langzamer</small></div><div class="big">20%<small> sneller, dachten ze</small></div></div>
-      <p>Ervaren open-source developers aan hun eigen projecten, met en zonder AI. Ze waren trager, maar voelden zich sneller.</p>
-    </div>
-  </div>
-  <p class="callout r" style="--d:3">De modellen zijn sindsdien veel beter geworden; mijn eigen ervaring is anders. Maar het patroon blijft: <b>we meten wat we voelen en wat we opleveren, niet wat het oplevert.</b></p>
-  <aside class="notes"><span class="t">Onderzoek · ~1 min</span>Twee kanttekeningen die ik eerlijk wil maken: DORA meet teams, geen individuen, en METR is begin 2025 gedaan met de modellen van toen. Wat beide laten zien is niet dat AI slecht is, maar dat <b>gevoel en output slechte meetinstrumenten zijn</b>. Precies die meetinstrumenten gebruiken we in onze planning.</aside>
-</section>
-
-<section class="slide ch-5" data-ch="5">
-  <div class="kicker r">Waar SAFe kwetsbaar wordt</div>
-  <h2 class="r wide">Voorspelbaar leveren wordt <span class="hl">gratis</span>. En daarmee betekenisloos.</h2>
-  <div class="safe">
-    <div class="r" style="--d:1">
-      <div class="formula">
-        <div class="row">ART Predictability Measure =
-          <span class="frac"><span>actual business value</span><span>planned business value</span></span></div>
-        <div class="target">streefwaarde 80–100% · business value is een score van 1 tot 10, ingeschat door business owners bij PI-planning en beoordeeld aan het eind van de PI</div>
-        <div class="meter"><i></i></div>
-        <div class="meter-l"><span>0%</span><span>80%</span><span>100%: elke objective gehaald</span></div>
-      </div>
-      <p class="fair">Eerlijk is eerlijk: SAFe kent epic-hypotheses, leading indicators en OKR's. Maar in de praktijk draait Inspect &amp; Adapt vaak om de vraag of we geleverd hebben wat we beloofden, niet of het werkte.</p>
-    </div>
-    <ul class="list r" style="--d:2;margin-top:0">
-      <li><b>Met agents haal je elke PI-objective.</b> Predictability gaat naar 100%, en zegt dan niets meer over waarde.</li>
-      <li><b>Goodhart:</b> als een maat een doel wordt, is het geen goede maat meer. Delivery is altijd al een maat geweest; nu wordt hij ook nog makkelijk.</li>
-      <li><b>De score is een inschatting</b>, geen gemeten effect. Wie beoordeelt aan het eind van de PI of het in de praktijk iets veranderde?</li>
-      <li><b>Het ritme van de PI</b> (acht tot twaalf weken plannen) past bij een wereld waarin bouwen schaars was. Nu kan een epic in één nacht klaar zijn; het leren duurt nog steeds maanden.</li>
-    </ul>
-  </div>
-  <aside class="notes"><span class="t">SAFe · ~1,5 min · voorzichtig formuleren</span>Ik ben RTE, dus ik zeg dit van binnenuit. SAFe is niet het probleem; het is goed in afstemming en ritme. Maar de metriek die we het meest gebruiken, Predictability, meet of we onze <b>beloftes over output</b> nakomen. Als output bijna gratis wordt, gaat die metriek omhoog zonder dat er iets beters gebeurt. De vraag aan de zaal: <b>wie van jullie weet van de laatste PI welke feature welk effect had?</b></aside>
-</section>
-
-<section class="slide ch-5" data-ch="5">
-  <div class="split">
-    <div>
-      <div class="kicker r">Twee lussen</div>
-      <h2 class="r">De binnenste lus draait sneller. De buitenste is <span class="hl">gebroken</span>.</h2>
-      <ul class="list">
-        <li class="r" style="--d:2"><b>Delivery-lus:</b> idee, bouwen, testen, release. Was twee weken, wordt een nacht.</li>
-        <li class="r" style="--d:3"><b>Outcome-lus:</b> release, gebruik, meten, leren, bijsturen. Duurt maanden, en heeft vaak geen eigenaar.</li>
-        <li class="r" style="--d:4"><b>Het ART levert op, de business owner scoort, en dan begint de volgende PI.</b> Wie komt drie maanden later terug om te kijken of het werkte?</li>
-      </ul>
-    </div>
-    <svg class="loops r" style="--d:2" viewBox="0 0 560 580" role="img" aria-label="Een kleine snel draaiende delivery-lus binnen een grote outcome-lus met een onderbreking bij meten en leren">
-      <circle class="outer" cx="280" cy="280" r="220" stroke-dasharray="1100 282"/>
-      <path class="gapmark" d="M340.6,68.5 A220,220 0 0,1 500,280"/>
-      <circle class="inner" cx="280" cy="280" r="90"/>
-      <text x="280" y="272" text-anchor="middle">Delivery-lus</text>
-      <text class="sm" x="280" y="294" text-anchor="middle">uren, met agents</text>
-      <text x="165" y="125" text-anchor="middle">Idee</text>
-      <text x="80" y="286">Bouwen</text>
-      <text x="280" y="480" text-anchor="middle">Release</text>
-      <text x="392" y="398" text-anchor="middle">Gebruik</text>
-      <text class="warn" x="462" y="104">Leren?</text>
-      <text class="warn" x="506" y="200">Meten?</text>
-      <text class="sm warn" x="392" y="160" text-anchor="middle">wie is eigenaar?</text>
-      <text class="sm" x="280" y="572" text-anchor="middle">outcome-lus · maanden</text>
-    </svg>
-  </div>
-  <aside class="notes"><span class="t">Lussen · ~1 min</span>Vibe coding versnelt de binnenste lus enorm. Maar of iets waarde heeft, bepaalt de buitenste lus, en die heeft bij ons vaak een gat: na de release kijkt niemand structureel terug. Hoe sneller de binnenste lus draait, hoe meer er door dat gat lekt.</aside>
-</section>
-
-<section class="slide ch-5" data-ch="5">
+<section class="slide ch-5" data-ch="4">
   <div class="kicker r">Wat het van ons vraagt</div>
   <h2 class="r wide">Niet meer bouwen dan je kunt <span class="hl">valideren</span></h2>
   <div class="asks">
@@ -729,109 +606,51 @@
     <div class="ask r" style="--d:5"><div class="from">Grote releases</div><h3>Kleine batches, snel meten</h3><p>Feature flags, telemetrie en experimenten. Precies wat DORA laat zien: kleinere batches zijn veiliger.</p></div>
     <div class="ask r" style="--d:6"><div class="from">Predictability als doel</div><h3>Leren als doel</h3><p>Een PI waarin we iets bouwden dat niet werkte en daarvan leerden, is een goede PI.</p></div>
   </div>
-  <aside class="notes"><span class="t">Wat het vraagt · ~1 min</span>Geen nieuw framework, wel andere accenten binnen wat we hebben. De belangrijkste: <b>een WIP-limiet op onbewezen werk</b>. Als bouwen gratis is, is het enige wat ons beschermt tegen een berg ongebruikte software een bewuste rem op starten. En: <b>Definition of Learned</b> naast de Definition of Done.</aside>
+  <aside class="notes"><span class="t">Wat het vraagt · ~1 min</span>Geen nieuw framework, wel andere accenten binnen wat we hebben. De belangrijkste: <b>een WIP-limiet op onbewezen werk</b>. Als bouwen gratis is, is het enige wat ons beschermt tegen een berg ongebruikte software een bewuste rem op starten. En: <b>Definition of Learned</b> naast de Definition of Done. Voor ons als ART: Predictability meet of we onze beloftes over output nakomen. Als output bijna gratis wordt, gaat die metriek omhoog zonder dat er iets beters gebeurt.</aside>
 </section>
 
-<section class="slide ch-5 center" data-ch="5">
-  <div class="kicker r" style="justify-content:center">Voor Change Delivery</div>
-  <p class="mega r" style="--d:1">We leveren <span class="muted">changes</span>.<br>Wie levert de <span class="hl">verandering</span>?</p>
-  <p class="lede r" style="--d:2;margin-inline:auto">Als iedereen kan bouwen, wordt het schaarse vak: bepalen wat de moeite waard is, meten of het werkte, en durven stoppen als het dat niet deed.</p>
-  <aside class="notes"><span class="t">Brug naar de toekomst · rond 25:00 ben je hier klaar</span>Een woordgrap met een kern: Change Delivery is goed in het leveren van changes. De vraag is wie eigenaar is van de <b>verandering</b> die die changes moeten veroorzaken. Daarmee naar het laatste hoofdstuk: wat betekent dit voor ons?</aside>
-</section>
-
-<!-- ======================= 06 TOEKOMST ======================= -->
-<section class="slide opener ch-6" data-ch="6" id="ch6">
-  <div class="num" data-parallax>06</div>
-  <div class="kicker r">Hoofdstuk 6 · 5 minuten</div>
-  <h2 class="r" style="--d:1">Waar gaat <span class="serif hl">dit</span> heen?</h2>
-</section>
-
-<section class="slide ch-6" data-ch="6">
-  <div class="kicker r">Een tijdlijn die steeds sneller gaat</div>
-  <h2 class="r wide">Van <span class="hl">hulpje</span> naar <span class="hl">collega</span> naar…?</h2>
-  <div class="timeline">
-    <div class="pt r" style="--d:1"><div class="y">2021</div><h3>Copilot</h3><p>AI vult je regel aan.</p></div>
-    <div class="pt r" style="--d:2"><div class="y">2023</div><h3>Chat</h3><p>AI schrijft een functie, jij plakt.</p></div>
-    <div class="pt r" style="--d:3"><div class="y">feb 2025</div><h3>Vibe coding</h3><p>Je vergeet dat de code bestaat.</p></div>
-    <div class="pt r" style="--d:4"><div class="y">2026</div><h3>Agentic engineering</h3><p>Agents sturen agents. Een PO met een team dat nooit slaapt.</p></div>
-    <div class="pt q r" style="--d:5"><div class="y">2027 →</div><h3>?</h3><p>Software op aanvraag. Iedereen bouwt, overal.</p></div>
+<section class="slide ch-5 center adopt-slide" data-ch="4">
+  <div class="kicker r" style="justify-content:center">Na de release</div>
+  <p class="mega r" style="--d:1"><span class="muted">Gebouwd</span> is nog niet<br><span class="hl sheen">gebruikt</span>.</p>
+  <div class="adopt r" style="--d:3" role="img" aria-label="Gebouwd in een avond, live met één klik, gebruikt na maanden werk">
+    <div class="st" style="--k:0"><i></i><b>Gebouwd</b><small>een avond</small></div>
+    <div class="st" style="--k:1"><i></i><b>Live</b><small>één klik</small></div>
+    <div class="st open"><i></i><b>Gebruikt</b><small>maanden werk</small></div>
   </div>
-  <aside class="notes"><span class="t">06 · Tijdlijn · ~1 min</span>De stappen worden korter: van vier jaar naar één jaar naar maanden. Ik ga niet voorspellen wat er in 2027 komt, maar de richting is duidelijk: de afstand tussen idee en werkende software wordt bijna nul.</aside>
+  <p class="lede r" style="--d:5;margin-inline:auto">Een nieuwe feature levert pas iets op als mensen hem gebruiken. En adoptie kost moeite: uitleggen, begeleiden, werkwijzen aanpassen, meten of het werkt. Als iedereen kan bouwen, wordt dát het schaarse werk.</p>
+  <aside class="notes"><span class="t">Na de release · rond 21:00</span>Bouwen kost bijna niets meer, en live zetten is een klik. Maar een feature levert pas iets op als mensen hem <b>gebruiken</b>, en adoptie gaat niet in het tempo van een agent: mensen moeten weten dat het er is, het vertrouwen, en hun manier van werken aanpassen. Dat is werk voor de business, niet voor de bouwer. <b>Vraag aan de zaal:</b> van de laatste feature die jullie live zetten, weet je hoeveel mensen hem echt gebruiken?</aside>
 </section>
 
-<section class="slide ch-6" data-ch="6">
-  <div class="kicker r">Wat betekent dit voor ons?</div>
-  <h2 class="r wide">Drie vragen voor <span class="hl">Alliander</span></h2>
-  <div class="impact">
-    <div class="col r" style="--d:1">
-      <h3>Developers bij Digital Delivery</h3>
-      <ul>
-        <li>Van <b>code schrijven</b> naar <b>agents regisseren</b>, reviewen en architectuur bewaken</li>
-        <li>Spelregels (CLAUDE.md), tests en pijplijnen worden het echte vakmanschap</li>
-        <li>Juniors leren anders. Hoe word je senior zonder het zware werk?</li>
-      </ul>
-      <p class="q">Wat doe jij morgen niet meer zelf?</p>
-    </div>
-    <div class="col r" style="--d:2">
-      <h3>Scrum-teams</h3>
-      <ul>
-        <li>Een sprint van twee weken voelt traag als een epic in één nacht af is</li>
-        <li>De <b>PO en de tester</b> worden de bottleneck, niet de developer</li>
-        <li>Refinement wordt specificeren voor agents: acceptatiecriteria zijn weer goud</li>
-      </ul>
-      <p class="q">Hoe groot is een team als agents meedraaien?</p>
-    </div>
-    <div class="col r" style="--d:3">
-      <h3>Change Delivery</h3>
-      <ul>
-        <li>Meer en kleinere changes, sneller: <b>governance moet meeschalen</b></li>
-        <li>Afdwingen in de pijplijn in plaats van in een CAB-overleg</li>
-        <li>Wie is eigenaar van code die niemand geschreven heeft?</li>
-      </ul>
-      <p class="q">Kan ons proces 344 PR's in 75 dagen aan?</p>
-    </div>
-  </div>
-  <aside class="notes"><span class="t">Impact · ~2 min</span>Drie kolommen, drie groepen in de zaal. Lees niet alles voor, kies per kolom één punt en stel de vraag onderaan. Voor Change Delivery: <b>mijn hobbyproject draaide 344 PR's in 75 dagen, met één persoon</b>. Wat gebeurt er als honderd mensen dat doen?</aside>
-</section>
-
-<section class="slide ch-6 center" data-ch="6">
-  <div class="kicker r">De echte vraag</div>
-  <p class="mega r" style="--d:1">Wanneer ben je <span class="strike">IT'er</span><br><span class="hl">nog</span> IT'er?</p>
-  <div class="who-codes">
-    <div class="r" style="--d:2"><div class="e">👩‍💻</div><b>Developer</b><small>regisseert agents</small></div>
-    <div class="r" style="--d:3"><div class="e">🧑‍💼</div><b>PO</b><small>bouwt een prototype</small></div>
-    <div class="r" style="--d:4"><div class="e">📊</div><b>Analist</b><small>bouwt zijn eigen tool</small></div>
-    <div class="r" style="--d:5"><div class="e">⚡</div><b>Netbeheerder</b><small>automatiseert in Excel+AI</small></div>
-    <div class="r" style="--d:6"><div class="e">👔</div><b>Manager</b><small>"even een app'je"</small></div>
-    <div class="r" style="--d:7"><div class="e">❓</div><b>Jouw collega</b><small>zonder dat je het weet</small></div>
-  </div>
-  <p class="lede r" style="--d:8;margin-inline:auto">Straks is iedereen aan het vibe coden. Dat is geen schaduw-IT meer, dat is gewoon werk. <b style="color:var(--ink)">Hoe zorgen we dat het veilig kan?</b></p>
-  <aside class="notes"><span class="t">Provocatie · ~1 min · rond 29:00 ben je hier klaar</span>Ik ben geen developer, en toch heb ik 750 commits in een productie-app. Hoeveel collega's bij Alliander doen dit al, met hun eigen ChatGPT- of Copilot-account, zonder dat wij het weten? Verbieden werkt niet. Wat wel? Platform, spelregels, pijplijnen. Dat is óns werk.</aside>
-</section>
-
-<section class="slide ch-6" data-ch="6">
+<section class="slide ch-6" data-ch="4">
   <div class="kicker r">Om over te praten</div>
   <h2 class="r wide">Stellingen</h2>
   <ol class="theses">
-    <li class="r" style="--d:1">Over twee jaar schrijft geen developer bij Alliander nog zelf code.</li>
+    <li class="r" style="--d:1">Over twee jaar schrijft geen developer nog zelf code.</li>
     <li class="r" style="--d:2">De PO is de nieuwe bottleneck, niet de developer.</li>
     <li class="r" style="--d:3">Change management moet in de pijplijn zitten, niet in een overleg.</li>
     <li class="r" style="--d:4">Een feature zonder gemeten outcome is voorraad, geen waarde.</li>
     <li class="r" style="--d:5">Zodra bouwen bijna gratis is, is voorspelbaarheid een gevaarlijke KPI.</li>
   </ol>
-  <aside class="notes"><span class="t">Overgang naar Q&amp;A · 30:00</span>Laat de zaal kiezen: welke stelling wil je het eerst bespreken? Handen omhoog: eens of oneens. Daarmee start je de 20 minuten vragen.</aside>
+  <aside class="notes"><span class="t">Overgang naar Q&amp;A · rond 22:00</span>Laat de zaal kiezen: welke stelling wil je het eerst bespreken? Handen omhoog: eens of oneens. Daarmee start je de 20 minuten vragen.</aside>
 </section>
 
-<section class="slide end center ch-2" data-ch="6">
+<section class="slide end center ch-2" data-ch="4">
+  <div class="glow a" aria-hidden="true"></div><div class="glow b" aria-hidden="true"></div>
   <div class="kicker r" style="justify-content:center">Leren door te doen</div>
-  <h2 class="r" style="--d:1;font-size:clamp(60px,10vw,200px);max-width:none">Vragen<span class="hl">?</span></h2>
-  <p class="lede r" style="--d:2;margin-inline:auto">Begin gewoon. Claude Code, Codex, Copilot, Cursor of Jules. Kies iets wat je zelf wilt gebruiken.</p>
-  <div class="links r" style="--d:3">
-    <a href="https://github.com/markclausing/vibecoach" target="_blank" rel="noopener">github.com/markclausing/vibecoach</a>
-    <a href="https://markclausing.github.io/websoccer/" target="_blank" rel="noopener">▶ websoccer</a>
-    <a href="https://markclausing.github.io/webracing/" target="_blank" rel="noopener">▶ webracing</a>
-    <a href="https://markclausing.github.io/webtype/" target="_blank" rel="noopener">▶ webtype</a>
-    <a href="https://markclausing.github.io/webtrack/" target="_blank" rel="noopener">▶ webtrack</a>
+  <h2 class="r" style="--d:1;font-size:clamp(60px,10vw,200px);max-width:none">Vragen<span class="hl q">?</span></h2>
+  <p class="lede r" style="--d:2;margin-inline:auto;max-width:64ch">Begin gewoon, met Google Antigravity, Claude Code of ChatGPT Codex.<br>Kies iets wat je zelf wilt gebruiken.</p>
+  <div class="links tools r" style="--d:3">
+    <a style="--i:0" href="https://antigravity.google/" target="_blank" rel="noopener">Google Antigravity ↗</a>
+    <a style="--i:1" href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code ↗</a>
+    <a style="--i:2" href="https://chatgpt.com/codex/" target="_blank" rel="noopener">ChatGPT Codex ↗</a>
+  </div>
+  <div class="links r" style="--d:4">
+    <a style="--i:3" href="https://github.com/markclausing/vibecoach" target="_blank" rel="noopener">github.com/markclausing/vibecoach</a>
+    <a style="--i:4" href="https://markclausing.github.io/websoccer/" target="_blank" rel="noopener">▶ websoccer</a>
+    <a style="--i:5" href="https://markclausing.github.io/webracing/" target="_blank" rel="noopener">▶ webracing</a>
+    <a style="--i:6" href="https://markclausing.github.io/webtype/" target="_blank" rel="noopener">▶ webtype</a>
+    <a style="--i:7" href="https://markclausing.github.io/webtrack/" target="_blank" rel="noopener">▶ webtrack</a>
+    <a style="--i:8" href="https://markclausing.github.io/webwar/" target="_blank" rel="noopener">▶ webwar</a>
   </div>
   <aside class="notes"><span class="t">Q&amp;A · tot 50:00</span>Tip: houd de games open in een tabblad. Als het stil valt: laat iemand uit de zaal online tegen je voetballen met een kamercode.</aside>
 </section>

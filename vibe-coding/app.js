@@ -98,7 +98,7 @@
   // Tellers starten op 0 zodat ze zichtbaar oplopen
   $$('[data-count]').forEach(el => { if (!reduced) el.textContent = '0'; });
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && onEnter(e.target)), { threshold: .18 });
-  $$('.slide, .evo').forEach(s => io.observe(s));
+  $$('.slide').forEach(s => io.observe(s));
 
   /* ---------------------------------------------------------------
      Scherm-componenten: video als die bestaat, anders slideshow
@@ -185,22 +185,9 @@
   });
 
   /* ---------------------------------------------------------------
-     Scroll-gestuurd: app-evolutie en parallax
+     Scroll-gestuurd: parallax
      --------------------------------------------------------------- */
-  const evo = $('[data-evo]');
-  const evoTxt = evo ? $$('.stage-txt', evo) : [], evoShots = evo ? $$('.shot', evo) : [], evoDots = evo ? $$('.dots i', evo) : [];
-  let evoStage = -1;
   const onScroll = () => {
-    if (evo) {
-      const r = evo.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
-      evo.style.setProperty('--p', p);
-      const st = Math.min(evoTxt.length - 1, Math.floor(p * evoTxt.length * .999 + .001));
-      if (st !== evoStage) {
-        evoStage = st;
-        [evoTxt, evoShots, evoDots].forEach(list => list.forEach((el, i) => el.classList.toggle('on', i === st)));
-      }
-    }
     $$('[data-parallax]').forEach(el => {
       const r = el.parentElement.getBoundingClientRect();
       el.style.setProperty('--p', ((r.top + r.height / 2) - innerHeight / 2) / innerHeight);
@@ -209,9 +196,9 @@
   };
 
   /* ---------------------------------------------------------------
-     Navigatie: stops = slides + tussenstappen in de evolutie
+     Navigatie: elke slide is een stop
      --------------------------------------------------------------- */
-  const stops = $$('main > .slide, .evo .marker');
+  const stops = $$('main > .slide');
   const topOf = el => el.getBoundingClientRect().top + scrollY;
   const sorted = () => stops.map(el => ({ el, y: topOf(el) })).sort((a, b) => a.y - b.y);
   const currentIdx = (off = 4) => {
@@ -228,7 +215,7 @@
     navUntil = performance.now() + 900;
     scrollTo({ top: list[navTarget].y, behavior: reduced ? 'auto' : 'smooth' });
   };
-  const sectionOf = el => el.closest('.slide, .evo');
+  const sectionOf = el => el.closest('.slide');
 
   const chaps = $$('#chapters .chap');
   chaps.forEach(c => c.addEventListener('click', () => $('#ch' + c.dataset.ch).scrollIntoView({ behavior: 'smooth' })));
@@ -256,12 +243,12 @@
   }
 
   /* ---------------------------------------------------------------
-     Timer met budget per hoofdstuk (2 · 5 · 10 · 5 · 5 = 27 min + marge)
+     Timer met een budget per hoofdstuk (data-min in de hoofdstukbalk)
      --------------------------------------------------------------- */
   const timerEl = $('#timer');
   // Het einde van elk hoofdstuk in minuten, opgeteld uit de data-min van de hoofdstukbalk
   const budgetEnd = {};
-  chaps.reduce((t, c) => (budgetEnd[c.dataset.ch] = t + +c.dataset.min), 0);
+  const total = chaps.reduce((t, c) => (budgetEnd[c.dataset.ch] = t + +c.dataset.min), 0);
   let t0 = null, acc = 0, run = false;
   const elapsed = () => acc + (run ? Date.now() - t0 : 0);
   const mmss = ms => { const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
@@ -269,9 +256,9 @@
   const resetTimer = () => { acc = 0; t0 = Date.now(); run = false; paintTimer(); };
   function paintTimer() {
     const ms = elapsed(), min = ms / 60000;
-    timerEl.textContent = `${mmss(ms)} / 30:00`;
+    timerEl.textContent = `${mmss(ms)} / ${mmss(total * 60000)}`;
     timerEl.classList.toggle('running', run);
-    timerEl.classList.toggle('late', min > 30);
+    timerEl.classList.toggle('late', min > total);
     const active = chaps.find(c => c.classList.contains('active'));
     chaps.forEach(c => c.classList.toggle('over', ms > 0 && c === active && min > budgetEnd[c.dataset.ch]));
   }
